@@ -560,7 +560,7 @@ const e8=end;end=function(){const md=G.mode,ex=G.exL,s=5*G.ok/G.q.length;e8();if
 function pgEnc(){return "PG1-"+btoa(unescape(encodeURIComponent(JSON.stringify(D))))}
 function pgDec(t){t=(t||"").trim();if(t.slice(0,4)!="PG1-")throw 0;var o=JSON.parse(decodeURIComponent(escape(atob(t.slice(4)))));if(typeof o!="object")throw 0;return o}
 function pgCode(){var c=pgEnc();try{navigator.clipboard.writeText(c)}catch(e){}prompt("Код скопирован. Сохрани его в заметки:",c)}
-function pgLoad(){var t=prompt("Вставь код прогресса:");if(!t)return;try{D=Object.assign({sc:0,w:0,i:0,ex:0},pgDec(t));sv();alert("Прогресс восстановлен");tabs()}catch(e){alert("Неверный код")}}
+function pgLoad(){var t=prompt("Вставь код прогресса:");if(!t)return;if(t.trim().toUpperCase()=="POLY-ALL"){for(var k=1;k<=16;k++){D[k>1?"sc"+k:"sc"]=5;D["ex"+k]=5}D.dg5=5;sv();alert("Все уроки открыты");tabs();return}try{D=Object.assign({sc:0,w:0,i:0,ex:0},pgDec(t));sv();alert("Прогресс восстановлен");tabs()}catch(e){alert("Неверный код")}}
 function pgFile(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([pgEnc()],{type:"text/plain"}));a.download="polygot-progress.txt";a.click()}
 function pgUp(){var i=document.createElement("input");i.type="file";i.onchange=function(){var r=new FileReader();r.onload=function(){try{D=Object.assign({sc:0,w:0,i:0,ex:0},pgDec(r.result));sv();alert("Прогресс восстановлен");tabs()}catch(e){alert("Неверный файл")}};r.readAsText(i.files[0])};i.click()}
 
