@@ -81,7 +81,7 @@ function tabs(){$("bt").innerHTML="";hd("Английский с нуля");
 $("m").innerHTML=`<div class="tabs">${[["u","Уроки"],["e","Экзамен"],["s","Настройки"]].map(t=>`<button class="${tab==t[0]?"on":""}" onclick="tab='${t[0]}';tabs()">${t[1]}</button>`).join("")}</div>`+
 (tab=="u"?LT.map((t,n)=>`<div class="row ${zlock(n)?"lk":""}" ${zlock(n)?"":'onclick="lesson('+n+')"'}><div class="dot ${D.sc>=4.5?"d":D.sc?"s":""}">${n?"":D.sc.toFixed(1)}</div><div>Урок ${n+1}<small>${t}${n?" · скоро":""}</small></div></div>`).join(""):
 tab=="e"?examRows():
-`<div class="row" onclick="if(confirm('Сбросить прогресс?')){D={sc:0,w:0,i:0,ex:0};sv();tabs()}"><div>Сбросить прогресс</div></div><div class="row"><div>Прогресс хранится только на этом устройстве · версия 13 (уроки 1–6)</div></div>`)}
+`<div class="row" onclick="if(confirm('Сбросить прогресс?')){D={sc:0,w:0,i:0,ex:0};sv();tabs()}"><div>Сбросить прогресс</div></div><div class="row" onclick="pgCode()"><div>💾 Получить код прогресса</div></div><div class="row" onclick="pgLoad()"><div>📥 Вставить код прогресса</div></div><div class="row" onclick="pgFile()"><div>⬇️ Скачать файл прогресса</div></div><div class="row" onclick="pgUp()"><div>⬆️ Загрузить файл прогресса</div></div><div class="row"><div>Сохрани код — он восстановит прогресс на любом устройстве · версия 14 (уроки 1–6)</div></div>`)}
 function lesson(){$("bt").innerHTML="";hd("УРОК 1","","tabs()");
 $("m").innerHTML=`<div class="big" style="font-size:26px">Базовая форма глагола</div>
 <div class="row" onclick="play(sh(SE),'l')"><div class="dot ${D.sc>=4.5?"d":"s"}">${D.sc.toFixed(1)}</div><div>Начать урок</div></div>
@@ -193,7 +193,7 @@ const home=tab=="u"?`<div style="height:env(safe-area-inset-top,0px)"></div><img
 m.innerHTML=home+`<div class="tabs">${[["u","Уроки"],["e","Экзамен"],["s","Настройки"]].map(t=>`<button class="${tab==t[0]?"on":""}" onclick="tab='${t[0]}';tabs()">${t[1]}</button>`).join("")}</div>`+
 (tab=="u"?LT.map((t,n)=>`<div class="row ${zlock(n)?"lk":""}" ${zlock(n)?"":'onclick="lesson('+n+')"'}><div class="num">${n+1}</div><div style="flex:1"><b>${t}</b><small>Урок ${n+1} • ${!LS[n]?"скоро":zlock(n)?"сначала пройди урок "+n+" на 4.5":"10 мин"}</small></div><span>${zlock(n)?I("lock"):I("arrow")}</span></div>`).join(""):
 tab=="e"?examRows():
-`<div class="row" onclick="if(confirm('Сбросить прогресс?')){D={sc:0,w:0,i:0,ex:0};sv();tabs()}"><div>Сбросить прогресс</div></div><div class="row"><div>Прогресс хранится только на этом устройстве · версия 13 (уроки 1–6)</div></div>`)}
+`<div class="row" onclick="if(confirm('Сбросить прогресс?')){D={sc:0,w:0,i:0,ex:0};sv();tabs()}"><div>Сбросить прогресс</div></div><div class="row" onclick="pgCode()"><div>💾 Получить код прогресса</div></div><div class="row" onclick="pgLoad()"><div>📥 Вставить код прогресса</div></div><div class="row" onclick="pgFile()"><div>⬇️ Скачать файл прогресса</div></div><div class="row" onclick="pgUp()"><div>⬆️ Загрузить файл прогресса</div></div><div class="row"><div>Сохрани код — он восстановит прогресс на любом устройстве · версия 14 (уроки 1–6)</div></div>`)}
 function lesson(){$("bt").innerHTML="";hd("Урок "+(CL+1),"","tabs()");const p=D.pr,sc=p?(p.res.length?5*p.ok/p.res.length:0):D.sc;
 $("m").innerHTML=`<div class="big" style="font-size:26px;padding:24px 10px">Базовая форма глагола</div>
 <div class="row" onclick="startL()"><div class="dot ${sc>=4.5?"d":"s"}">${sc.toFixed(1)}</div><div>${p?"Продолжить урок":"Начать урок"}<small>${p?p.res.length+" из "+p.ix.length:""}</small></div></div>
@@ -557,6 +557,13 @@ function examRows(){let h='<p style="padding:4px 18px;color:var(--mut);font-size
 for(let n=0;n<LS.length;n++){if(!LS[n]||zlock(n))continue;const b=D["ex"+(n+1)]||0;h+=`<div class="row" onclick="startExam(${n})"><div class="num">${n+1}</div><div style="flex:1"><b>${LT[n]}</b><small>20 заданий · лучший: ${b.toFixed(1)}</small></div><span>${I("play")}</span></div>`}return h}
 function startExam(n){setL(n);play(sh(SE.slice()).slice(0,20),"ex");G.exL=n}
 const e8=end;end=function(){const md=G.mode,ex=G.exL,s=5*G.ok/G.q.length;e8();if(md=="ex"&&ex!=null){const kx="ex"+(ex+1),ks=ex?"sc"+(ex+1):"sc",r=Math.round(s*10)/10;if(r>(D[kx]||0))D[kx]=r;let msg="";if(s>=4.5){if(r>(D[ks]||0))D[ks]=r;msg="Экзамен сдан: урок "+(ex+1)+" засчитан."+(LS[ex].dlg&&!(D["dg"+(ex+1)]>=4.5)?" Для следующего урока нужно ещё пройти диалог.":LS[ex+1]?" Следующий урок открыт.":"")}else msg="Нужно 4.5, чтобы сдать экзамен.";sv();$("m").innerHTML=$("m").innerHTML.replace("</p>","</p><p style=\"text-align:center;padding:0 16px\">"+msg+"</p>")}};
+function pgEnc(){return "PG1-"+btoa(unescape(encodeURIComponent(JSON.stringify(D))))}
+function pgDec(t){t=(t||"").trim();if(t.slice(0,4)!="PG1-")throw 0;var o=JSON.parse(decodeURIComponent(escape(atob(t.slice(4)))));if(typeof o!="object")throw 0;return o}
+function pgCode(){var c=pgEnc();try{navigator.clipboard.writeText(c)}catch(e){}prompt("Код скопирован. Сохрани его в заметки:",c)}
+function pgLoad(){var t=prompt("Вставь код прогресса:");if(!t)return;try{D=Object.assign({sc:0,w:0,i:0,ex:0},pgDec(t));sv();alert("Прогресс восстановлен");tabs()}catch(e){alert("Неверный код")}}
+function pgFile(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([pgEnc()],{type:"text/plain"}));a.download="polygot-progress.txt";a.click()}
+function pgUp(){var i=document.createElement("input");i.type="file";i.onchange=function(){var r=new FileReader();r.onload=function(){try{D=Object.assign({sc:0,w:0,i:0,ex:0},pgDec(r.result));sv();alert("Прогресс восстановлен");tabs()}catch(e){alert("Неверный файл")}};r.readAsText(i.files[0])};i.click()}
+
 tabs();
 </script>
 </body></html>
