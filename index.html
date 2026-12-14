@@ -81,7 +81,7 @@ function tabs(){$("bt").innerHTML="";hd("Английский с нуля");
 $("m").innerHTML=`<div class="tabs">${[["u","Уроки"],["e","Экзамен"],["s","Настройки"]].map(t=>`<button class="${tab==t[0]?"on":""}" onclick="tab='${t[0]}';tabs()">${t[1]}</button>`).join("")}</div>`+
 (tab=="u"?LT.map((t,n)=>`<div class="row ${zlock(n)?"lk":""}" ${zlock(n)?"":'onclick="lesson('+n+')"'}><div class="dot ${D.sc>=4.5?"d":D.sc?"s":""}">${n?"":D.sc.toFixed(1)}</div><div>Урок ${n+1}<small>${t}${n?" · скоро":""}</small></div></div>`).join(""):
 tab=="e"?examRows():
-`<div class="row" onclick="if(confirm('Сбросить прогресс?')){D={sc:0,w:0,i:0,ex:0};sv();tabs()}"><div>Сбросить прогресс</div></div><div class="row" onclick="pgCode()"><div>💾 Получить код прогресса</div></div><div class="row" onclick="pgLoad()"><div>📥 Вставить код прогресса</div></div><div class="row" onclick="pgFile()"><div>⬇️ Скачать файл прогресса</div></div><div class="row" onclick="pgUp()"><div>⬆️ Загрузить файл прогресса</div></div><div class="row"><div>Сохрани код — он восстановит прогресс на любом устройстве · версия 15 (уроки 1–6)</div></div>`)}
+`<div class="row" onclick="if(confirm('Сбросить прогресс?')){D={sc:0,w:0,i:0,ex:0};sv();tabs()}"><div>Сбросить прогресс</div></div><div class="row" onclick="pgCode()"><div>💾 Получить код прогресса</div></div><div class="row" onclick="pgLoad()"><div>📥 Вставить код прогресса</div></div><div class="row" onclick="pgFile()"><div>⬇️ Скачать файл прогресса</div></div><div class="row" onclick="pgUp()"><div>⬆️ Загрузить файл прогресса</div></div><div class="row"><div>Сохрани код — он восстановит прогресс на любом устройстве · версия 16 (уроки 1–7)</div></div>`)}
 function lesson(){$("bt").innerHTML="";hd("УРОК 1","","tabs()");
 $("m").innerHTML=`<div class="big" style="font-size:26px">Базовая форма глагола</div>
 <div class="row" onclick="play(sh(SE),'l')"><div class="dot ${D.sc>=4.5?"d":"s"}">${D.sc.toFixed(1)}</div><div>Начать урок</div></div>
@@ -188,12 +188,12 @@ const MB=`<button style="touch-action:none;user-select:none;-webkit-user-select:
 function hd(l,r,b){const h=$("hd");h.style.display="";h.innerHTML=(b?`<button onclick="${b}">‹ Назад</button>`:"")+`<b>${l}</b>`+(r||"")}
 function hdr(){const bad=G.res.filter(r=>!r).length;hd("Урок "+(CL+1),`<span class="st"><span>${I("star")} ${(G.res.length?5*G.ok/G.res.length:0).toFixed(1)}</span><span>${I("check")} ${G.ok}</span><span>${I("x")} ${bad}</span></span>`,"tabs()")}
 function tabs(){$("bt").innerHTML="";$("hd").style.display="none";const m=$("m");m.style.display="";m.onclick=null;
-const done=(D.sc>=4.5?1:0)+(D.sc2>=4.5?1:0),pc=Math.round(done/LT.length*100);
+const done=LT.filter((_,m)=>D[m?"sc"+(m+1):"sc"]>=4.5).length,pc=Math.round(done/LT.length*100);
 const home=tab=="u"?`<div style="height:env(safe-area-inset-top,0px)"></div><img src="${BAN}" style="width:calc(100% - 24px);margin:12px 12px 0;border-radius:24px;display:block"><div class="row" style="cursor:default"><div class="ring" style="--p:${pc}">${pc}%</div><div><b>Ваш прогресс</b><small>${done} из ${LT.length} уроков пройдено</small></div></div>`:`<div style="height:calc(env(safe-area-inset-top,0px) + 12px)"></div>`;
 m.innerHTML=home+`<div class="tabs">${[["u","Уроки"],["e","Экзамен"],["s","Настройки"]].map(t=>`<button class="${tab==t[0]?"on":""}" onclick="tab='${t[0]}';tabs()">${t[1]}</button>`).join("")}</div>`+
 (tab=="u"?LT.map((t,n)=>`<div class="row ${zlock(n)?"lk":""}" ${zlock(n)?"":'onclick="lesson('+n+')"'}><div class="num">${n+1}</div><div style="flex:1"><b>${t}</b><small>Урок ${n+1} • ${!LS[n]?"скоро":zlock(n)?"сначала пройди урок "+n+" на 4.5":"10 мин"}</small></div><span>${zlock(n)?I("lock"):I("arrow")}</span></div>`).join(""):
 tab=="e"?examRows():
-`<div class="row" onclick="if(confirm('Сбросить прогресс?')){D={sc:0,w:0,i:0,ex:0};sv();tabs()}"><div>Сбросить прогресс</div></div><div class="row" onclick="pgCode()"><div>💾 Получить код прогресса</div></div><div class="row" onclick="pgLoad()"><div>📥 Вставить код прогресса</div></div><div class="row" onclick="pgFile()"><div>⬇️ Скачать файл прогресса</div></div><div class="row" onclick="pgUp()"><div>⬆️ Загрузить файл прогресса</div></div><div class="row"><div>Сохрани код — он восстановит прогресс на любом устройстве · версия 15 (уроки 1–6)</div></div>`)}
+`<div class="row" onclick="if(confirm('Сбросить прогресс?')){D={sc:0,w:0,i:0,ex:0};sv();tabs()}"><div>Сбросить прогресс</div></div><div class="row" onclick="pgCode()"><div>💾 Получить код прогресса</div></div><div class="row" onclick="pgLoad()"><div>📥 Вставить код прогресса</div></div><div class="row" onclick="pgFile()"><div>⬇️ Скачать файл прогресса</div></div><div class="row" onclick="pgUp()"><div>⬆️ Загрузить файл прогресса</div></div><div class="row"><div>Сохрани код — он восстановит прогресс на любом устройстве · версия 16 (уроки 1–7)</div></div>`)}
 function lesson(){$("bt").innerHTML="";hd("Урок "+(CL+1),"","tabs()");const p=D.pr,sc=p?(p.res.length?5*p.ok/p.res.length:0):D.sc;
 $("m").innerHTML=`<div class="big" style="font-size:26px;padding:24px 10px">Базовая форма глагола</div>
 <div class="row" onclick="startL()"><div class="dot ${sc>=4.5?"d":"s"}">${sc.toFixed(1)}</div><div>${p?"Продолжить урок":"Начать урок"}<small>${p?p.res.length+" из "+p.ix.length:""}</small></div></div>
@@ -557,12 +557,78 @@ function examRows(){let h='<p style="padding:4px 18px;color:var(--mut);font-size
 for(let n=0;n<LS.length;n++){if(!LS[n]||zlock(n))continue;const b=D["ex"+(n+1)]||0;h+=`<div class="row" onclick="startExam(${n})"><div class="num">${n+1}</div><div style="flex:1"><b>${LT[n]}</b><small>20 заданий · лучший: ${b.toFixed(1)}</small></div><span>${I("play")}</span></div>`}return h}
 function startExam(n){setL(n);play(sh(SE.slice()).slice(0,20),"ex");G.exL=n}
 const e8=end;end=function(){const md=G.mode,ex=G.exL,s=5*G.ok/G.q.length;e8();if(md=="ex"&&ex!=null){const kx="ex"+(ex+1),ks=ex?"sc"+(ex+1):"sc",r=Math.round(s*10)/10;if(r>(D[kx]||0))D[kx]=r;let msg="";if(s>=4.5){if(r>(D[ks]||0))D[ks]=r;msg="Экзамен сдан: урок "+(ex+1)+" засчитан."+(LS[ex].dlg&&!(D["dg"+(ex+1)]>=4.5)?" Для следующего урока нужно ещё пройти диалог.":LS[ex+1]?" Следующий урок открыт.":"")}else msg="Нужно 4.5, чтобы сдать экзамен.";sv();$("m").innerHTML=$("m").innerHTML.replace("</p>","</p><p style=\"text-align:center;padding:0 16px\">"+msg+"</p>")}};
-function pgEnc(){return "PG1-"+btoa(unescape(encodeURIComponent(JSON.stringify(D))))}
-function pgDec(t){t=(t||"").trim();if(t.slice(0,4)!="PG1-")throw 0;var o=JSON.parse(decodeURIComponent(escape(atob(t.slice(4)))));if(typeof o!="object")throw 0;return o}
-function pgCode(){var c=pgEnc();try{navigator.clipboard.writeText(c)}catch(e){}prompt("Код скопирован. Сохрани его в заметки:",c)}
-function pgLoad(){var t=prompt("Вставь код прогресса:");if(!t)return;if(t.trim().toUpperCase()=="POLY-ALL"){for(var k=1;k<=16;k++){D[k>1?"sc"+k:"sc"]=5;D["ex"+k]=5}D.dg5=5;sv();alert("Все уроки открыты");tabs();return}try{D=Object.assign({sc:0,w:0,i:0,ex:0},pgDec(t));sv();alert("Прогресс восстановлен");tabs()}catch(e){alert("Неверный код")}}
+function pgEnc(){var o={};for(var k in D)if(/^(sc\d*|ex\d+|dg\d+|w\d*|i\d*|wc)$/.test(k))o[k]=D[k];return "PG2-"+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function pgDec(t){t=(t||"").replace(/\s+/g,"");var m=/^PG([12])-(.+)$/.exec(t);if(!m)throw 0;var b=m[2].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";var o=JSON.parse(decodeURIComponent(escape(atob(b))));if(!o||typeof o!="object")throw 0;delete o.pr;for(var k in o)if(/^pr/.test(k))delete o[k];return o}
+function pgApply(o){for(var k in D)if(/^pr/.test(k))delete D[k];D=Object.assign({sc:0,w:0,i:0,ex:0},D,o);sv();tabs()}
+function pgBox(ti,val,ro,ok){var d=document.createElement("div");d.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99;display:flex;align-items:center;justify-content:center;padding:16px";d.innerHTML='<div style="background:var(--card,#fff);color:var(--ink,#111);border-radius:18px;padding:16px;width:100%;max-width:420px"><p style="margin:0 0 8px;font-weight:600">'+ti+'</p><textarea style="width:100%;height:110px;font-size:14px;border-radius:10px;padding:8px;box-sizing:border-box"></textarea><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="flex:1;margin:0">'+(ro?"Копировать":"Загрузить")+'</button><button class="btn" style="flex:1;margin:0;background:#999">Закрыть</button></div></div>';document.body.appendChild(d);var t=d.querySelector("textarea"),b=d.querySelectorAll("button");t.value=val||"";if(ro){t.readOnly=true;t.focus();t.select()}b[1].onclick=function(){d.remove()};b[0].onclick=function(){if(ro){t.focus();t.select();try{document.execCommand("copy");navigator.clipboard.writeText(t.value)}catch(e){}b[0].textContent="Скопировано";return}ok(t.value,d)}}
+function pgCode(){pgBox("Твой код прогресса. Скопируй и сохрани в заметки:",pgEnc(),1)}
+function pgLoad(){pgBox("Вставь код прогресса:","",0,function(v,d){if(v.trim().toUpperCase()=="POLY-ALL"){var o={};for(var k=1;k<=16;k++){o[k>1?"sc"+k:"sc"]=5;o["ex"+k]=5}o.dg5=5;pgApply(o);d.remove();alert("Все уроки открыты");return}try{var o=pgDec(v);pgApply(o);d.remove();alert("Прогресс восстановлен")}catch(e){alert("Код не подошёл. Скопируй его целиком, от PG до конца.")}})}
 function pgFile(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([pgEnc()],{type:"text/plain"}));a.download="polygot-progress.txt";a.click()}
-function pgUp(){var i=document.createElement("input");i.type="file";i.onchange=function(){var r=new FileReader();r.onload=function(){try{D=Object.assign({sc:0,w:0,i:0,ex:0},pgDec(r.result));sv();alert("Прогресс восстановлен");tabs()}catch(e){alert("Неверный файл")}};r.readAsText(i.files[0])};i.click()}
+function pgUp(){var i=document.createElement("input");i.type="file";i.onchange=function(){var r=new FileReader();r.onload=function(){try{pgApply(pgDec(r.result));alert("Прогресс восстановлен")}catch(e){alert("Неверный файл")}};r.readAsText(i.files[0])};i.click()}
+
+(function(){
+const CN=[["apples","яблок","яблоки"],["books","книг","книги"],["eggs","яиц","яйца"],["friends","друзей","друзья"],["pens","ручек","ручки"],["bananas","бананов","бананы"],["cars","машин","машины"],["chairs","стульев","стулья"],["students","студентов","студенты"]];
+const UN=[["water","воды","вода"],["milk","молока","молоко"],["coffee","кофе","кофе"],["tea","чая","чай"],["bread","хлеба","хлеб"],["money","денег","деньги"],["sugar","сахара","сахар"],["rice","риса","рис"],["juice","сока","сок"],["time","времени","время"]];
+const SB=[["I","Я","я","меня"],["you","Ты","ты","тебя"],["he","Он","он","него"],["she","Она","она","неё"],["we","Мы","мы","нас"],["they","Они","они","них"]];
+const VB={drink:{e:["drink","drinks","drank"],p:["пью","пьёшь","пьёт","пьёт","пьём","пьют"],pa:["пил","пила","пили"],inf:"пить",o:["water","milk","coffee","tea","juice"]},
+eat:{e:["eat","eats","ate"],p:["ем","ешь","ест","ест","едим","едят"],pa:["ел","ела","ели"],inf:"есть",o:["bread","rice","sugar","apples","bananas","eggs"]},
+read:{e:["read","reads","read"],p:["читаю","читаешь","читает","читает","читаем","читают"],pa:["читал","читала","читали"],inf:"читать",o:["books"]},
+buy:{e:["buy","buys","bought"],p:["покупаю","покупаешь","покупает","покупает","покупаем","покупают"],pa:["покупал","покупала","покупали"],inf:"покупать",o:["apples","bananas","eggs","books","pens","chairs","milk","bread","sugar","rice","juice"]},
+see:{e:["see","sees","saw"],p:["вижу","видишь","видит","видит","видим","видят"],pa:["видел","видела","видели"],inf:"видеть",o:["friends","cars","students"]},
+have:{e:["have","has","had"],o:["friends","money","time","books","eggs","pens","chairs","cars"]}};
+const NN=Object.fromEntries(CN.concat(UN).map(n=>[n[0],n])),isC=e=>CN.some(n=>n[0]==e);
+const BU=["буду","будешь","будет","будет","будем","будут"];
+function gen(vk,on,si,t,f,qk){const v=VB[vk],n=NN[on],c=isC(on),S=SB[si],th=si==2||si==3,gen=n[1];
+const Q={a:"a lot of",f:c?"few":"little",t:c?"too many":"too much",m:c?"many":"much"};
+const Qr={a:"много",f:"мало",t:"слишком много",m:"много"};
+const have=vk=="have";let b=have?"have":v.e[0],s=have?"has":v.e[1],p=have?"had":v.e[2];
+let en,ru;
+const aff=()=>t==0?(th?s:b):t==1?p:"will "+b;
+const neg=()=>t==0?(th?"does not":"do not")+" "+b:t==1?"did not "+b:"will not "+b;
+const yn=()=>t==0?(th?"does":"do")+" "+S[0]+" "+b:t==1?"did "+S[0]+" "+b:"will "+S[0]+" "+b;
+const rv=()=>t==0?v.p[si]:t==1?v.pa[si<4?(si==3?1:0):2]:BU[si]+" "+v.inf;
+if(f=="aff"||f=="few"||f=="too"){const q=Q[f=="aff"?"a":f=="few"?"f":"t"],qr=Qr[f=="aff"?"a":f=="few"?"f":"t"];en=S[0]+" "+aff()+" "+q+" "+on;
+ru=have?"У "+S[3]+(t==1?" было":t==2?" будет":"")+" "+qr+" "+gen+".":S[1]+" "+rv()+" "+qr+" "+gen+"."}
+else if(f=="neg"){en=S[0]+" "+neg()+" "+Q.m+" "+on;ru=have?"У "+S[3]+(t==1?" было не так":t==2?" не будет так":" не так")+" много "+gen+".":S[1]+" не "+rv()+" много "+gen+"."}
+else if(f=="yn"){en=yn()+" "+Q.m+" "+on;ru=have?"У "+S[3]+(t==1?" было":t==2?" будет":"")+" много "+gen+"?":S[1]+" "+rv()+" много "+gen+"?"}
+else{en="how "+Q.m+" "+on+" "+yn();ru=have?"Сколько "+gen+" у "+S[3]+(t==1?" было":t==2?" будет":"")+"?":"Сколько "+gen+" "+S[2]+" "+rv()+"?"}
+if(!have&&t==1&&si==0&&false)ru=ru;return[ru,en]}
+const POOL={aff:[],few:[],too:[],neg:[],yn:[],wh:[]};
+Object.keys(VB).forEach(vk=>VB[vk].o.forEach(on=>{for(let t=0;t<3;t++)for(let si=0;si<6;si++)Object.keys(POOL).forEach(f=>POOL[f].push(gen(vk,on,si,t,f)))}));
+let r=83;const rnd=()=>{r|=0;r=r+0x6D2B79F5|0;let t=Math.imul(r^r>>>15,1|r);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const sh2=x=>{for(let i=x.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
+const seen=new Set(),pk=(x,n)=>{sh2(x);const o=[];for(const q of x){if(!seen.has(q[1])){seen.add(q[1]);o.push(q)}if(o.length==n)break}return o};
+const base=sh2([].concat(pk(POOL.aff,30,seen),pk(POOL.few,10),pk(POOL.too,8),pk(POOL.neg,20),pk(POOL.yn,14),pk(POOL.wh,18)));
+const QL=["much","many","a lot of","too much","too many","little","few"],QS=new Set(QL);
+const sp='<button class="w" style="padding:2px 12px;margin-left:8px;border-radius:12px" onclick="say(G.q[G.i][1])">'+I("spk")+'</button>';
+const kinds=sh2([].concat(Array(45).fill("b"),Array(20).fill("g"),Array(15).fill("p"),Array(10).fill("l"),Array(10).fill("s")));
+const out=[];
+base.forEach((q,i)=>{const k=kinds[i],T=toks(q[1]),ix=T.findIndex(x=>QS.has(x));
+if(k=="b"||ix<0&&(k=="g"||k=="p"))return out.push([q[0],q[1]]);
+if(k=="l")return out.push(['Прослушай фразу '+sp,q[1],"listen"]);
+if(k=="s")return out.push(["Скажи по-английски: "+q[0],q[1],"speak"]);
+const tk=T[ix],pl=tk=="many"||tk=="too many"||tk=="few"||/ (apples|books|eggs|friends|pens|bananas|cars|chairs|students)/.test(" "+q[1]),
+ws=QL.filter(x=>x!=tk);
+if(k=="g"){const T2=T.slice();T2[ix]="____";const o=sh2([tk,...sh2(ws.slice()).slice(0,3)]);return out.push([q[0],q[1],"gap",{T,o,i:ix,c:tk,s:T2.join(" ")}])}
+const wrong=[],pool=sh2(ws.slice());for(const w of pool){const U=T.slice();U[ix]=w;const e=U.join(" ");if(e!=q[1])wrong.push(e);if(wrong.length==2)break}
+out.push([q[0],q[1],"pick",{o:sh2([q[1],...wrong])}])});
+const tb=(h,r)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(x=>`<tr>${x.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
+const TB7=tb(["","Исчисляемые (books)","Неисчисляемые (water)"],[["много (вопрос, отрицание)","many","much"],["много (утверждение)","a lot of","a lot of"],["мало","few","little"],["слишком много","too many","too much"],["сколько?","how many","how much"]]);
+const TB7b=tb(["Можно посчитать","Нельзя посчитать"],[["one apple, two apples","water, milk, coffee"],["book, friend, pen, car","bread, rice, sugar, juice"],["egg, chair, student","money, time"]]);
+window.TBL7=TB7+TB7b;window.L7={CN:CN.map(n=>n[0]),UN:UN.map(n=>n[0]),QL,NN,isC};
+LS[6]={t:LT[6],se:out,w:[["много (исчисл.)","many"],["много (неисчисл.)","much"],["много (в утверждении)","a lot of"],["мало (исчисл.)","few"],["мало (неисчисл.)","little"],["слишком много (исчисл.)","too many"],["слишком много (неисчисл.)","too much"],["сколько (исчисл.)","how many"],["сколько (неисчисл.)","how much"]].concat(CN.map(n=>[n[2],n[0]]),UN.map(n=>[n[2],n[0]]),[["пить","drink"],["есть, кушать","eat"],["читать","read"],["покупать","buy"],["видеть","see"],["иметь","have"]]),i:[["имел","had"],["пил","drank"],["ел","ate"],["видел","saw"],["покупал","bought"]],
+help:`<h3>Урок 7</h3><p>Как сказать «много», «мало» и «сколько». В английском это зависит от того, <b>можно ли предмет посчитать</b>.</p><h3>Можно посчитать или нет?</h3>`+TB7b+`<p>Предметы, которые можно посчитать (one book, two books), называются <b>исчисляемыми</b>. Вещества и понятия (water, money, time) — <b>неисчисляемые</b>: у них нет формы «two waters».</p><h3>Таблица</h3>`+TB7+`<h3>Many и much</h3><p><b>many</b> — с исчисляемыми во множественном числе: <b>many books, many friends</b>.<br><b>much</b> — с неисчисляемыми: <b>much water, much money</b>.</p><p>Обычно <b>many</b> и <b>much</b> употребляют в <b>вопросах и отрицаниях</b>:<br><b>Do you drink much water?</b> Ты пьёшь много воды?<br><b>I do not have many friends.</b> У меня не много друзей.<br><b>How many books does she read?</b> Сколько книг она читает?<br><b>How much milk did you buy?</b> Сколько молока ты купил?</p><h3>В утверждении: a lot of</h3><p>В обычных предложениях лучше <b>a lot of</b> — подходит к обоим типам:<br><b>I drink a lot of water.</b> Я пью много воды.<br><b>She has a lot of friends.</b> У неё много друзей.</p><h3>Мало: few и little</h3><p><b>few</b> — мало исчисляемых: <b>few apples</b>.<br><b>little</b> — мало неисчисляемых: <b>little time</b>.<br><b>He has few friends.</b> У него мало друзей.<br><b>We have little money.</b> У нас мало денег.</p><h3>Слишком много</h3><p><b>too many</b> + исчисляемые, <b>too much</b> + неисчисляемые:<br><b>You eat too much sugar.</b> Ты ешь слишком много сахара.<br><b>They buy too many books.</b> Они покупают слишком много книг.</p><h3>Как правильно выбрать за 2 секунды</h3><p>1. Посмотри на существительное: есть «-s» и можно посчитать? Значит many, few, too many.<br>2. Нельзя посчитать? Значит much, little, too much.<br>3. Утверждение без «слишком» и «мало»? Ставь a lot of.</p><h3>Распространённые ошибки</h3><p>Нельзя: <b>much books</b>, <b>many water</b>. Нельзя говорить <b>a lot of</b> в вопросе вместо how many / how much: <b>How a lot of…?</b> — ошибка.</p>`};
+const t7=toks;toks=function(s){return t7(s.replace(/\b(how|too) (much|many)/g,"$1_$2").replace(/\ba lot of\b/g,"a_lot_of"))};
+const ty7=typ;typ=function(T){const r=ty7(T);return r.map((x,i)=>CL==6&&(T[i]=="how much"||T[i]=="how many")?"W":x)};
+FM.push(["have","has","had","having"]);OB.push("money");
+const b7=blk;blk=function(ty,c){if(CL==6&&c){const s4=L=>sh([c,...sh([...new Set(L)].filter(x=>x!=c)).slice(0,3)]);
+if(c=="how much"||c=="how many")return sh([c,c=="how much"?"how many":"how much","what","where"]);
+if(QL.includes(c))return s4(c.startsWith("too")?["too much","too many","much","many"]:QL);
+if(NN[c])return s4(isC(c)?CN.map(n=>n[0]).concat(UN.slice(0,3).map(n=>n[0])):UN.map(n=>n[0]).concat(CN.slice(0,3).map(n=>n[0])))}
+return b7(ty,c)};
+const h7=hint;hint=function(){if(CL==6)info(TBL7);else h7()};
+const z7=zcat;zcat=function(en,key){if(key[0]!="i"){if(["many","much","a lot of","few","little","too many","too much","how many","how much"].includes(en))return"Количество";if(NN[en])return isC(en)?"Исчисляемые":"Неисчисляемые"}return z7(en,key)};
+})();
 
 (function(){
 let r0=7;const rn=()=>{r0|=0;r0=r0+0x6D2B79F5|0;let t=Math.imul(r0^r0>>>15,1|r0);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -578,7 +644,16 @@ if(n==0)return[pool.slice(0,7),pool.slice(7)];
 if(n==1){const t=uniq(SUBJ.concat(OBJ,QW)),rest=pool.filter(x=>!t.some(y=>y[1]==x[1]));return[SUBJ,OBJ,QW,rest]}
 if(n==2){const pr=PREP.map(by).filter(Boolean),rest=pool.filter(x=>!pr.includes(x));return[pr,rest.slice(0,12),rest.slice(12)]}
 const c=Math.ceil(pool.length/3);return[pool.slice(0,c),pool.slice(c,2*c),pool.slice(2*c)]}
-function drills(n){const L=LS[n];let pool=uniq(n==1?SUBJ.concat(OBJ,QW,L.w,L.i):n==0?L.w.concat(L.i):L.w.concat(L.i||[]));
+function drills7(){const {CN,UN,QL,NN,isC}=window.L7,out=[],sp='<button class="w" style="padding:2px 12px;margin-left:8px;border-radius:12px" onclick="say(G.q[G.i][1])">'+I("spk")+'</button>';const nm=[...CN,...UN],ru=e=>NN[e][2],gn=e=>NN[e][1];
+const tr=(ru0,en,o)=>out.push(["Переведи: <b>"+ru0+"</b>",en,"gap",{T:["____"],o:shf([en,...shf(o.filter(x=>x!=en)).slice(0,3)]),i:0,c:en,s:"____"}]);
+shf(nm).slice(0,10).forEach(e=>tr(ru(e),e,nm));[["много (исчисл.)","many"],["много (неисчисл.)","much"],["мало (исчисл.)","few"],["мало (неисчисл.)","little"],["сколько (исчисл.)","how many"]].forEach(x=>tr(x[0],x[1],["many","much","few","little","how many","how much","too many","too much"]));
+const ph=(q0,T,i)=>{const c=T[i],T2=T.slice();T2[i]="____";return[q0,T.join(" "),"gap",{T,o:null,i,c,s:T2.join(" ")}]};
+const items=[];nm.forEach(e=>{const c=isC(e),g=gn(e),M=c?"many":"much",F=c?"few":"little";items.push(ph("Сколько "+g+"?",["how",M,e],1),ph("Мало "+g,[F,e],0),ph("Слишком много "+g,["too",M,e],1),ph("Не много "+g,["not",M,e],1),ph("Много "+g+" (в утверждении)",["a lot of",e],0))});
+const order=shf(items),pp=[];const seen=new Set();order.forEach(x=>{if(!seen.has(x[1])){seen.add(x[1]);pp.push(x)}});
+const P1=pp.slice(0,20).map(x=>{x[3].o=shf([x[3].c,...shf(["much","many","few","little","a lot of"].filter(w=>w!=x[3].c)).slice(0,3)]);return x}),P2=pp.slice(20,30).map(x=>{x[3].o=shf([x[3].c,...shf(["much","many","few","little","a lot of","too much","too many","some"].filter(w=>w!=x[3].c)).slice(0,7)]);return x});
+return out.slice(0,15).concat(P1,P2,sents7(5))}
+function sents7(k){const ex=LS[6].ex.filter(q=>!q[2]&&q[1].split(" ").length<=6&&toks(q[1]).some(x=>L7.QL.includes(x)));const o=[];shf(ex).slice(0,k).forEach(q=>{const T=toks(q[1]),ix=T.findIndex(x=>L7.QL.includes(x)),c=T[ix],T2=T.slice();T2[ix]="____";o.push([q[0],q[1],"gap",{T,o:shf([c,...shf(L7.QL.filter(w=>w!=c)).slice(0,3)]),i:ix,c,s:T2.join(" ")}])});return o}
+function drills(n){const L=LS[n];if(n==6)return drills7();let pool=uniq(n==1?SUBJ.concat(OBJ,QW,L.w,L.i):n==0?L.w.concat(L.i):L.w.concat(L.i||[]));
 const st=stages(n,pool).filter(s=>s.length),sp=()=>'<button class="w" style="padding:2px 12px;margin-left:8px;border-radius:12px" onclick="say(G.q[G.i][1])">'+I("spk")+'</button>';
 const out=[];let k0=0;
 if(n==2){BE.forEach(b=>{const T=b[1].split(" "),ix=T.findIndex(w=>w==b[2]||w==b[2][0].toUpperCase()+b[2].slice(1));const cs=shf(["am","is","are","was","were"].filter(x=>x!=b[2])).slice(0,3),o=shf([b[2],...cs]),T2=T.slice();T2[ix]="____";out.push([b[0],b[1],"gap",{o,i:ix,c:T[ix],s:T2.join(" ")}].map((x,j)=>j==3?{o:o.map(w=>T[ix][0]==T[ix][0].toUpperCase()&&ix==0?w[0].toUpperCase()+w.slice(1):w),i:ix,c:T[ix],s:T2.join(" ")}:x))});k0=out.length}
@@ -591,7 +666,7 @@ const q0=hear?'Что ты слышишь?'+sp():'Переведи: <b>'+tg[0]+'
 out.push([q0,tg[1],"gap",{T:["____"],o:opts,i:0,c:tg[1],s:hear?"?":"____"}])}
 return out}
 function sents(n){const a=LS[n].ex.map((q,i)=>[q,i]);a.sort((x,y)=>(x[0][1].split(" ").length-y[0][1].split(" ").length)||(x[1]-y[1]));const m=a.length,o=[];for(let i=0;i<50;i++)o.push(a[Math.min(m-1,Math.floor(i*m/50))][0]);return o}
-for(let n=0;n<6;n++){LS[n].ex=LS[n].se.slice();const d=drills(n),s=sents(n),seen=new Set(),s2=[];s.forEach(q=>{if(!seen.has(q[1])){seen.add(q[1]);s2.push(q)}});const ex=LS[n].ex;for(let i=0;s2.length<50&&i<ex.length;i++)if(!seen.has(ex[i][1])){seen.add(ex[i][1]);s2.push(ex[i])}LS[n].se=d.concat(s2)}
+for(let n=0;n<LS.length;n++){LS[n].ex=LS[n].se.slice();const d=drills(n),s=sents(n),seen=new Set(),s2=[];s.forEach(q=>{if(!seen.has(q[1])){seen.add(q[1]);s2.push(q)}});const ex=LS[n].ex;for(let i=0;s2.length<50&&i<ex.length;i++)if(!seen.has(ex[i][1])){seen.add(ex[i][1]);s2.push(ex[i])}LS[n].se=d.concat(s2)}
 function startExam2(n){setL(n);const o=LS[n].ex.slice();SE.length=0;SE.push(...o);play(sh(o).slice(0,20),"ex");G.exL=n}
 window.startExam=startExam2;
 window.startL=function(){const k=kP();if(!D[k]||D[k].v!=15)D[k]={v:15,ix:SE.map((_,i)=>i),i:0,ok:0,res:[]};const p=D[k];G={q:p.ix.map(i=>SE[i]),mode:"l",i:p.i,ok:p.ok,res:p.res.slice(),ix:p.ix};nx()};
