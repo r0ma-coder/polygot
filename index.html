@@ -81,7 +81,7 @@ function tabs(){$("bt").innerHTML="";hd("Английский с нуля");
 $("m").innerHTML=`<div class="tabs">${[["u","Уроки"],["e","Экзамен"],["s","Настройки"]].map(t=>`<button class="${tab==t[0]?"on":""}" onclick="tab='${t[0]}';tabs()">${t[1]}</button>`).join("")}</div>`+
 (tab=="u"?LT.map((t,n)=>`<div class="row ${zlock(n)?"lk":""}" ${zlock(n)?"":'onclick="lesson('+n+')"'}><div class="dot ${D.sc>=4.5?"d":D.sc?"s":""}">${n?"":D.sc.toFixed(1)}</div><div>Урок ${n+1}<small>${t}${n?" · скоро":""}</small></div></div>`).join(""):
 tab=="e"?examRows():
-`<div class="row" onclick="if(confirm('Сбросить прогресс?')){D={sc:0,w:0,i:0,ex:0};sv();tabs()}"><div>Сбросить прогресс</div></div><div class="row" onclick="pgCode()"><div>💾 Получить код прогресса</div></div><div class="row" onclick="pgLoad()"><div>📥 Вставить код прогресса</div></div><div class="row" onclick="pgFile()"><div>⬇️ Скачать файл прогресса</div></div><div class="row" onclick="pgUp()"><div>⬆️ Загрузить файл прогресса</div></div><div class="row"><div>Сохрани код — он восстановит прогресс на любом устройстве · версия 14 (уроки 1–6)</div></div>`)}
+`<div class="row" onclick="if(confirm('Сбросить прогресс?')){D={sc:0,w:0,i:0,ex:0};sv();tabs()}"><div>Сбросить прогресс</div></div><div class="row" onclick="pgCode()"><div>💾 Получить код прогресса</div></div><div class="row" onclick="pgLoad()"><div>📥 Вставить код прогресса</div></div><div class="row" onclick="pgFile()"><div>⬇️ Скачать файл прогресса</div></div><div class="row" onclick="pgUp()"><div>⬆️ Загрузить файл прогресса</div></div><div class="row"><div>Сохрани код — он восстановит прогресс на любом устройстве · версия 15 (уроки 1–6)</div></div>`)}
 function lesson(){$("bt").innerHTML="";hd("УРОК 1","","tabs()");
 $("m").innerHTML=`<div class="big" style="font-size:26px">Базовая форма глагола</div>
 <div class="row" onclick="play(sh(SE),'l')"><div class="dot ${D.sc>=4.5?"d":"s"}">${D.sc.toFixed(1)}</div><div>Начать урок</div></div>
@@ -193,7 +193,7 @@ const home=tab=="u"?`<div style="height:env(safe-area-inset-top,0px)"></div><img
 m.innerHTML=home+`<div class="tabs">${[["u","Уроки"],["e","Экзамен"],["s","Настройки"]].map(t=>`<button class="${tab==t[0]?"on":""}" onclick="tab='${t[0]}';tabs()">${t[1]}</button>`).join("")}</div>`+
 (tab=="u"?LT.map((t,n)=>`<div class="row ${zlock(n)?"lk":""}" ${zlock(n)?"":'onclick="lesson('+n+')"'}><div class="num">${n+1}</div><div style="flex:1"><b>${t}</b><small>Урок ${n+1} • ${!LS[n]?"скоро":zlock(n)?"сначала пройди урок "+n+" на 4.5":"10 мин"}</small></div><span>${zlock(n)?I("lock"):I("arrow")}</span></div>`).join(""):
 tab=="e"?examRows():
-`<div class="row" onclick="if(confirm('Сбросить прогресс?')){D={sc:0,w:0,i:0,ex:0};sv();tabs()}"><div>Сбросить прогресс</div></div><div class="row" onclick="pgCode()"><div>💾 Получить код прогресса</div></div><div class="row" onclick="pgLoad()"><div>📥 Вставить код прогресса</div></div><div class="row" onclick="pgFile()"><div>⬇️ Скачать файл прогресса</div></div><div class="row" onclick="pgUp()"><div>⬆️ Загрузить файл прогресса</div></div><div class="row"><div>Сохрани код — он восстановит прогресс на любом устройстве · версия 14 (уроки 1–6)</div></div>`)}
+`<div class="row" onclick="if(confirm('Сбросить прогресс?')){D={sc:0,w:0,i:0,ex:0};sv();tabs()}"><div>Сбросить прогресс</div></div><div class="row" onclick="pgCode()"><div>💾 Получить код прогресса</div></div><div class="row" onclick="pgLoad()"><div>📥 Вставить код прогресса</div></div><div class="row" onclick="pgFile()"><div>⬇️ Скачать файл прогресса</div></div><div class="row" onclick="pgUp()"><div>⬆️ Загрузить файл прогресса</div></div><div class="row"><div>Сохрани код — он восстановит прогресс на любом устройстве · версия 15 (уроки 1–6)</div></div>`)}
 function lesson(){$("bt").innerHTML="";hd("Урок "+(CL+1),"","tabs()");const p=D.pr,sc=p?(p.res.length?5*p.ok/p.res.length:0):D.sc;
 $("m").innerHTML=`<div class="big" style="font-size:26px;padding:24px 10px">Базовая форма глагола</div>
 <div class="row" onclick="startL()"><div class="dot ${sc>=4.5?"d":"s"}">${sc.toFixed(1)}</div><div>${p?"Продолжить урок":"Начать урок"}<small>${p?p.res.length+" из "+p.ix.length:""}</small></div></div>
@@ -563,6 +563,39 @@ function pgCode(){var c=pgEnc();try{navigator.clipboard.writeText(c)}catch(e){}p
 function pgLoad(){var t=prompt("Вставь код прогресса:");if(!t)return;if(t.trim().toUpperCase()=="POLY-ALL"){for(var k=1;k<=16;k++){D[k>1?"sc"+k:"sc"]=5;D["ex"+k]=5}D.dg5=5;sv();alert("Все уроки открыты");tabs();return}try{D=Object.assign({sc:0,w:0,i:0,ex:0},pgDec(t));sv();alert("Прогресс восстановлен");tabs()}catch(e){alert("Неверный код")}}
 function pgFile(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([pgEnc()],{type:"text/plain"}));a.download="polygot-progress.txt";a.click()}
 function pgUp(){var i=document.createElement("input");i.type="file";i.onchange=function(){var r=new FileReader();r.onload=function(){try{D=Object.assign({sc:0,w:0,i:0,ex:0},pgDec(r.result));sv();alert("Прогресс восстановлен");tabs()}catch(e){alert("Неверный файл")}};r.readAsText(i.files[0])};i.click()}
+
+(function(){
+let r0=7;const rn=()=>{r0|=0;r0=r0+0x6D2B79F5|0;let t=Math.imul(r0^r0>>>15,1|r0);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rn()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const uniq=p=>{const a=new Set(),b=new Set(),o=[];p.forEach(x=>{if(!a.has(x[0])&&!b.has(x[1])){a.add(x[0]);b.add(x[1]);o.push(x)}});return o};
+const SUBJ=[["я","I"],["ты","you"],["он","he"],["она","she"],["мы","we"],["они","they"]];
+const OBJ=[["меня","me"],["его","him"],["её","her"],["нас","us"],["их","them"]];
+const QW=[["что","what"],["где","where"],["кто","who"],["когда","when"],["почему","why"],["как","how"]];
+const BE=[["Я здесь.","I am here","am"],["Он здесь.","He is here","is"],["Мы здесь.","We are here","are"],["Они дома.","They are home","are"],["Она в парке.","She is in the park","is"],["Ты в школе.","You are at school","are"],["Он был дома.","He was home","was"],["Мы были в парке.","We were in the park","were"],["Она была здесь.","She was here","was"],["Они были в школе.","They were at school","were"]];
+const PREP=["in","on","at","under","near","behind","next to","in front of"];
+function stages(n,pool){const by=e=>pool.find(x=>x[1]==e);
+if(n==0)return[pool.slice(0,7),pool.slice(7)];
+if(n==1){const t=uniq(SUBJ.concat(OBJ,QW)),rest=pool.filter(x=>!t.some(y=>y[1]==x[1]));return[SUBJ,OBJ,QW,rest]}
+if(n==2){const pr=PREP.map(by).filter(Boolean),rest=pool.filter(x=>!pr.includes(x));return[pr,rest.slice(0,12),rest.slice(12)]}
+const c=Math.ceil(pool.length/3);return[pool.slice(0,c),pool.slice(c,2*c),pool.slice(2*c)]}
+function drills(n){const L=LS[n];let pool=uniq(n==1?SUBJ.concat(OBJ,QW,L.w,L.i):n==0?L.w.concat(L.i):L.w.concat(L.i||[]));
+const st=stages(n,pool).filter(s=>s.length),sp=()=>'<button class="w" style="padding:2px 12px;margin-left:8px;border-radius:12px" onclick="say(G.q[G.i][1])">'+I("spk")+'</button>';
+const out=[];let k0=0;
+if(n==2){BE.forEach(b=>{const T=b[1].split(" "),ix=T.findIndex(w=>w==b[2]||w==b[2][0].toUpperCase()+b[2].slice(1));const cs=shf(["am","is","are","was","were"].filter(x=>x!=b[2])).slice(0,3),o=shf([b[2],...cs]),T2=T.slice();T2[ix]="____";out.push([b[0],b[1],"gap",{o,i:ix,c:T[ix],s:T2.join(" ")}].map((x,j)=>j==3?{o:o.map(w=>T[ix][0]==T[ix][0].toUpperCase()&&ix==0?w[0].toUpperCase()+w.slice(1):w),i:ix,c:T[ix],s:T2.join(" ")}:x))});k0=out.length}
+const cnt=50-k0,ord=st.map(s=>shf(s)),used=st.map(()=>0);
+for(let k=0;k<cnt;k++){const si=k>=cnt*.8?-1:Math.min(st.length-1,Math.floor(k*st.length/(cnt*.8)));let tg;
+if(si<0)tg=pool[Math.floor(rn()*pool.length)];else{tg=ord[si][used[si]++%ord[si].length]}
+const known=si<0?pool:[].concat(...st.slice(0,si+1)),same=si<0?[]:shf(st[si].filter(x=>x!=tg)),older=shf(known.filter(x=>x!=tg&&!same.includes(x))),dis=same.concat(older),nO=k>=cnt*.6?8:4;
+const opts=shf([tg[1],...dis.slice(0,Math.min(nO,known.length)-1).map(x=>x[1])]),hear=si>=0&&k%5==4;
+const q0=hear?'Что ты слышишь?'+sp():'Переведи: <b>'+tg[0]+'</b>';
+out.push([q0,tg[1],"gap",{T:["____"],o:opts,i:0,c:tg[1],s:hear?"?":"____"}])}
+return out}
+function sents(n){const a=LS[n].ex.map((q,i)=>[q,i]);a.sort((x,y)=>(x[0][1].split(" ").length-y[0][1].split(" ").length)||(x[1]-y[1]));const m=a.length,o=[];for(let i=0;i<50;i++)o.push(a[Math.min(m-1,Math.floor(i*m/50))][0]);return o}
+for(let n=0;n<6;n++){LS[n].ex=LS[n].se.slice();const d=drills(n),s=sents(n),seen=new Set(),s2=[];s.forEach(q=>{if(!seen.has(q[1])){seen.add(q[1]);s2.push(q)}});const ex=LS[n].ex;for(let i=0;s2.length<50&&i<ex.length;i++)if(!seen.has(ex[i][1])){seen.add(ex[i][1]);s2.push(ex[i])}LS[n].se=d.concat(s2)}
+function startExam2(n){setL(n);const o=LS[n].ex.slice();SE.length=0;SE.push(...o);play(sh(o).slice(0,20),"ex");G.exL=n}
+window.startExam=startExam2;
+window.startL=function(){const k=kP();if(!D[k]||D[k].v!=15)D[k]={v:15,ix:SE.map((_,i)=>i),i:0,ok:0,res:[]};const p=D[k];G={q:p.ix.map(i=>SE[i]),mode:"l",i:p.i,ok:p.ok,res:p.res.slice(),ix:p.ix};nx()};
+})();
 
 tabs();
 </script>
