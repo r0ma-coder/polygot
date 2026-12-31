@@ -1,0 +1,16 @@
+name: Push-уведомления
+on:
+  push:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          TOPIC: ${{ secrets.NTFY_TOPIC }}
+          URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          curl -fsS -H "Title: $GITHUB_REPOSITORY" -H "Click: $URL" \
+            -d "$GITHUB_EVENT_NAME от $GITHUB_ACTOR" "https://ntfy.sh/$TOPIC"
