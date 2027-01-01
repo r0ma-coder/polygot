@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="English"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#5b3df5"><link rel="apple-touch-icon" href="apple-touch-icon.PNG">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="English"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#5b3df5"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Polygot</title>
 <style>
 :root{--bg:#fff;--fg:#1a1c24;--hd:#4f46e5;--soft:#eef0ff;--line:#e3e5ee;--mut:#7b8094;--ok:#1f9d55;--bad:#d93f3f;--or:#f5a524;box-sizing:border-box}
@@ -81,7 +81,7 @@ function tabs(){$("bt").innerHTML="";hd("Английский с нуля");
 $("m").innerHTML=`<div class="tabs">${[["u","Уроки"],["e","Экзамен"],["s","Настройки"]].map(t=>`<button class="${tab==t[0]?"on":""}" onclick="tab='${t[0]}';tabs()">${t[1]}</button>`).join("")}</div>`+
 (tab=="u"?LT.map((t,n)=>`<div class="row ${zlock(n)?"lk":""}" ${zlock(n)?"":'onclick="lesson('+n+')"'}><div class="dot ${D.sc>=4.5?"d":D.sc?"s":""}">${n?"":D.sc.toFixed(1)}</div><div>Урок ${n+1}<small>${t}${n?" · скоро":""}</small></div></div>`).join(""):
 tab=="e"?examRows():
-`<div class="row" onclick="if(confirm('Сбросить прогресс?')){D={sc:0,w:0,i:0,ex:0};sv();tabs()}"><div>Сбросить прогресс</div></div><div class="row" onclick="pgCode()"><div>💾 Получить код прогресса</div></div><div class="row" onclick="pgLoad()"><div>📥 Вставить код прогресса</div></div><div class="row" onclick="pgFile()"><div>⬇️ Скачать файл прогресса</div></div><div class="row" onclick="pgUp()"><div>⬆️ Загрузить файл прогресса</div></div><div class="row"><div>Сохрани код — он восстановит прогресс на любом устройстве · версия 16 (уроки 1–7)</div></div>`)}
+`<div class="row" onclick="if(confirm('Сбросить прогресс?')){D={sc:0,w:0,i:0,ex:0};sv();tabs()}"><div>Сбросить прогресс</div></div><div class="row" onclick="pgCode()"><div>💾 Получить код прогресса</div></div><div class="row" onclick="pgLoad()"><div>📥 Вставить код прогресса</div></div><div class="row" onclick="pgFile()"><div>⬇️ Скачать файл прогресса</div></div><div class="row" onclick="pgUp()"><div>⬆️ Загрузить файл прогресса</div></div><div class="row"><div>Сохрани код — он восстановит прогресс на любом устройстве · версия 17 (модули 1–8)</div></div>`)}
 function lesson(){$("bt").innerHTML="";hd("УРОК 1","","tabs()");
 $("m").innerHTML=`<div class="big" style="font-size:26px">Базовая форма глагола</div>
 <div class="row" onclick="play(sh(SE),'l')"><div class="dot ${D.sc>=4.5?"d":"s"}">${D.sc.toFixed(1)}</div><div>Начать урок</div></div>
@@ -193,7 +193,7 @@ const home=tab=="u"?`<div style="height:env(safe-area-inset-top,0px)"></div><img
 m.innerHTML=home+`<div class="tabs">${[["u","Уроки"],["e","Экзамен"],["s","Настройки"]].map(t=>`<button class="${tab==t[0]?"on":""}" onclick="tab='${t[0]}';tabs()">${t[1]}</button>`).join("")}</div>`+
 (tab=="u"?LT.map((t,n)=>`<div class="row ${zlock(n)?"lk":""}" ${zlock(n)?"":'onclick="lesson('+n+')"'}><div class="num">${n+1}</div><div style="flex:1"><b>${t}</b><small>Модуль ${n+1} • ${!LS[n]?"скоро":zlock(n)?"сначала пройди модуль "+n+" на 4.5":"10 уроков"}</small></div><span>${zlock(n)?I("lock"):I("arrow")}</span></div>`).join(""):
 tab=="e"?examRows():
-`<div class="row" onclick="if(confirm('Сбросить прогресс?')){D={sc:0,w:0,i:0,ex:0};sv();tabs()}"><div>Сбросить прогресс</div></div><div class="row" onclick="pgCode()"><div>💾 Получить код прогресса</div></div><div class="row" onclick="pgLoad()"><div>📥 Вставить код прогресса</div></div><div class="row" onclick="pgFile()"><div>⬇️ Скачать файл прогресса</div></div><div class="row" onclick="pgUp()"><div>⬆️ Загрузить файл прогресса</div></div><div class="row"><div>Сохрани код — он восстановит прогресс на любом устройстве · версия 16 (уроки 1–7)</div></div>`)}
+`<div class="row" onclick="if(confirm('Сбросить прогресс?')){D={sc:0,w:0,i:0,ex:0};sv();tabs()}"><div>Сбросить прогресс</div></div><div class="row" onclick="pgCode()"><div>💾 Получить код прогресса</div></div><div class="row" onclick="pgLoad()"><div>📥 Вставить код прогресса</div></div><div class="row" onclick="pgFile()"><div>⬇️ Скачать файл прогресса</div></div><div class="row" onclick="pgUp()"><div>⬆️ Загрузить файл прогресса</div></div><div class="row"><div>Сохрани код — он восстановит прогресс на любом устройстве · версия 17 (модули 1–8)</div></div>`)}
 function lesson(){$("bt").innerHTML="";hd("Урок "+(CL+1),"","tabs()");const p=D.pr,sc=p?(p.res.length?5*p.ok/p.res.length:0):D.sc;
 $("m").innerHTML=`<div class="big" style="font-size:26px;padding:24px 10px">Базовая форма глагола</div>
 <div class="row" onclick="startL()"><div class="dot ${sc>=4.5?"d":"s"}">${sc.toFixed(1)}</div><div>${p?"Продолжить урок":"Начать урок"}<small>${p?p.res.length+" из "+p.ix.length:""}</small></div></div>
@@ -557,7 +557,7 @@ function examRows(){let h='<p style="padding:4px 18px;color:var(--mut);font-size
 for(let n=0;n<LS.length;n++){if(!LS[n]||zlock(n))continue;const b=D["ex"+(n+1)]||0;h+=`<div class="row" onclick="startExam(${n})"><div class="num">${n+1}</div><div style="flex:1"><b>${LT[n]}</b><small>20 заданий · лучший: ${b.toFixed(1)}</small></div><span>${I("play")}</span></div>`}return h}
 function startExam(n){setL(n);play(sh(SE.slice()).slice(0,20),"ex");G.exL=n}
 const e8=end;end=function(){const md=G.mode,ex=G.exL,s=5*G.ok/G.q.length;e8();if(md=="ex"&&ex!=null){const kx="ex"+(ex+1),ks=ex?"sc"+(ex+1):"sc",r=Math.round(s*10)/10;if(r>(D[kx]||0))D[kx]=r;let msg="";if(s>=4.5){if(r>(D[ks]||0))D[ks]=r;msg="Экзамен сдан: урок "+(ex+1)+" засчитан."+(LS[ex].dlg&&!(D["dg"+(ex+1)]>=4.5)?" Для следующего урока нужно ещё пройти диалог.":LS[ex+1]?" Следующий урок открыт.":"")}else msg="Нужно 4.5, чтобы сдать экзамен.";sv();$("m").innerHTML=$("m").innerHTML.replace("</p>","</p><p style=\"text-align:center;padding:0 16px\">"+msg+"</p>")}};
-function pgEnc(){var o={};for(var k in D)if(/^(sc\d*|ex\d+|dg\d+|w\d*|i\d*|wc|g|ml)$/.test(k))o[k]=D[k];return "PG2-"+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function pgEnc(){var o={};for(var k in D)if(/^(sc\d*|ex\d+|dg\d+|w\d*|i\d*|wc|g|ml|aw|err)$/.test(k))o[k]=D[k];return "PG2-"+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
 function pgDec(t){t=(t||"").replace(/\s+/g,"");var m=/^PG([12])-(.+)$/.exec(t);if(!m)throw 0;var b=m[2].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";var o=JSON.parse(decodeURIComponent(escape(atob(b))));if(!o||typeof o!="object")throw 0;delete o.pr;for(var k in o)if(/^pr/.test(k))delete o[k];return o}
 function pgApply(o){for(var k in D)if(/^pr/.test(k))delete D[k];D=Object.assign({sc:0,w:0,i:0,ex:0},D,o);sv();tabs()}
 function pgBox(ti,val,ro,ok){var d=document.createElement("div");d.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99;display:flex;align-items:center;justify-content:center;padding:16px";d.innerHTML='<div style="background:var(--card,#fff);color:var(--ink,#111);border-radius:18px;padding:16px;width:100%;max-width:420px"><p style="margin:0 0 8px;font-weight:600">'+ti+'</p><textarea style="width:100%;height:110px;font-size:14px;border-radius:10px;padding:8px;box-sizing:border-box"></textarea><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="flex:1;margin:0">'+(ro?"Копировать":"Загрузить")+'</button><button class="btn" style="flex:1;margin:0;background:#999">Закрыть</button></div></div>';document.body.appendChild(d);var t=d.querySelector("textarea"),b=d.querySelectorAll("button");t.value=val||"";if(ro){t.readOnly=true;t.focus();t.select()}b[1].onclick=function(){d.remove()};b[0].onclick=function(){if(ro){t.focus();t.select();try{document.execCommand("copy");navigator.clipboard.writeText(t.value)}catch(e){}b[0].textContent="Скопировано";return}ok(t.value,d)}}
@@ -694,6 +694,17 @@ tabs();
 #m button:active,#m .row:active,.ml button:active{transform:scale(.94);transition:transform .08s}
 .ml{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0 12px 16px}.ml button{margin:0;padding:16px 8px;border-radius:18px;background:var(--card);color:var(--fg);font-size:17px;font-weight:700}.ml button small{display:block;font-weight:400;color:var(--mut)}
 .ml button.d{background:#22c55e;color:#fff}.ml button.d small{color:#fff}.ml button.cur{outline:3px solid var(--hd);animation:br 1.6s infinite}.ml button:disabled{opacity:.4}
+.aw{position:relative;margin:auto;flex:none;filter:drop-shadow(0 4px 8px #0005)}.aw.lock{filter:grayscale(1) opacity(.25)}
+.aw.gem::after{content:"✦";position:absolute;right:0;top:0;color:#fff;text-shadow:0 0 8px #fff;animation:br 1.2s infinite}
+.prize .aw{animation:ign 1s cubic-bezier(.2,1.6,.4,1) both;margin:20px}
+.full.shelf{justify-content:flex-start;overflow:auto;padding-top:calc(env(safe-area-inset-top,0px) + 16px)}.sh{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;width:100%;margin-bottom:12px}.sh small{display:block;font-size:11px;opacity:.75}
+.ml button.bonus{grid-column:1/-1;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff}.ml button.bonus small{color:#fff}
+.full.chest{overflow:hidden}.chest h2,.chest .box,.chest .gain,.chest .btn,.chest .tip{position:relative}.box{cursor:pointer;margin:30px 0;animation:fl 1.6s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-8px) scale(1.03)}}
+.shaking .box{animation:qk .12s linear infinite}@keyframes qk{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}.open .box{animation:none}
+.lid,.lock2{transition:transform .7s cubic-bezier(.2,1.6,.4,1),opacity .4s;transform-origin:100px 30px}.open .lid{transform:translateY(-34px) scaleY(.55)}.open .lock2{transform:translateY(70px) rotate(40deg);opacity:0}.light{opacity:0;transition:opacity .4s}.open .light{opacity:1}
+.rays{position:absolute;width:900px;height:900px;border-radius:50%;background:repeating-conic-gradient(#ffd0002e 0 10deg,transparent 10deg 24deg);-webkit-mask:radial-gradient(#000,transparent 65%);opacity:0;transition:opacity .6s;animation:rot 14s linear infinite}.open .rays{opacity:1}@keyframes rot{to{transform:rotate(360deg)}}
+.coin{position:absolute;left:50%;top:45%;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3a6,#f5b301 60%,#9a6200);opacity:0;animation:cn 1.4s ease-out forwards}@keyframes cn{10%{opacity:1}60%{transform:translate(var(--x),var(--y)) rotateY(540deg);opacity:1}to{transform:translate(var(--x),200px) rotateY(900deg);opacity:0}}
+.gain{font-size:44px;font-weight:900;color:#ffd60a;margin-bottom:14px;animation:ign .8s both}.gain small{display:block;font-size:16px;color:#fff;font-weight:400}.wig{animation:qk .5s linear infinite}
 </style>
 <script>
 (function(){
@@ -712,9 +723,19 @@ let f=0;setInterval(()=>{f=(f+1)%16;document.querySelectorAll(".fw:not(.off) svg
 function flame(n,state){const t=tier(n);let x="";if(state!="off"){for(let i=0;i<2+t*3;i++)x+=`<i class="sp" style="left:${20+Math.random()*60}%;--x:${Math.random()*60-30}px;animation-delay:${Math.random()*1.4}s"></i>`;if(t>=2)x+='<i class="ring2"></i>';if(t>=4)x+='<i class="ring2" style="animation-delay:.9s"></i>'}
 return `<div class="fw t${t} ${state}">${x}<svg viewBox="0 0 100 118">${FR[0]}</svg></div>`}
 /* звук: playback, чтобы играл и в беззвучном режиме iPhone */
-let ac;function actx(){try{if(navigator.audioSession)navigator.audioSession.type="playback";ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!="running")ac.resume()}catch(e){}return ac}
+/* iOS умеет «усыплять» звук: тогда пересоздаём контекст на следующем касании */
+let ac,seen=0,seenAt=0;
+function kill(){try{ac&&ac.close()}catch(e){}ac=null}
+function actx(){try{if(navigator.audioSession)navigator.audioSession.type="playback";
+if(ac){const now=Date.now();if(ac.state=="closed"||ac.state=="interrupted"||(ac.state=="running"&&now-seenAt>700&&ac.currentTime==seen))kill();else if(now-seenAt>700){seen=ac.currentTime;seenAt=now}}
+if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();seen=-1;seenAt=Date.now()}
+if(ac.state!="running")ac.resume()}catch(e){}return ac}
 ["touchend","pointerdown","click"].forEach(ev=>document.addEventListener(ev,actx,true));
-function beep(list,step=.09,type="triangle",vol=.25){const c=actx();if(!c)return;list.forEach((hz,i)=>{const o=c.createOscillator(),v=c.createGain(),t=c.currentTime+i*step;o.type=type;o.frequency.value=hz;v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(v).connect(c.destination);o.start(t);o.stop(t+.26)})}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)kill()});
+/* на экзамене те же мелодии, но глухие и ниже */
+function beep(list,step=.09,type="triangle",vol=.25){const c=actx();if(!c)return;const ex=G.mode=="ex";let out=c.destination;
+if(ex){out=c.createBiquadFilter();out.type="lowpass";out.frequency.value=650;out.connect(c.destination)}
+list.forEach((hz,i)=>{const o=c.createOscillator(),v=c.createGain(),t=c.currentTime+i*step;o.type=ex?"square":type;o.frequency.value=ex?hz/2:hz;v.gain.setValueAtTime(ex?Math.max(vol,.25):vol,t);v.gain.exponentialRampToValueAtTime(.001,t+(ex?.18:.25));o.connect(v).connect(out);o.start(t);o.stop(t+.26)})}
 document.addEventListener("click",e=>{if(e.target.closest(".row,.tabs button,.ml button,.g button"))beep([420],0,"sine",.08)},true);
 function pop(t){const e=document.createElement("div");e.className="pop";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),900)}
 function confetti(n=80){for(let i=0;i<n;i++){const e=document.createElement("i");e.className="cf";e.style.cssText=`left:${Math.random()*100}vw;background:hsl(${Math.random()*360} 90% 60%);animation-delay:${Math.random()*.6}s`;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}}
@@ -725,6 +746,7 @@ function overlay(n,old,text,sub){const d=document.createElement("div");d.classNa
 function day(){const s=S(),k=key();if(s.last==k)return;const gap=s.last?num(k)-num(s.last)-1:0,old=s.last&&gap<=s.freeze?s.streak:0;
 if(old){s.freeze-=Math.max(0,gap);s.streak++}else s.streak=1;s.last=k;s.lit[k]=1;s.best=Math.max(s.best,s.streak);if(s.streak%7==0)s.freeze=Math.min(2,s.freeze+1);
 const bonus=[10,15,20,50][Math.floor(Math.random()*4)];s.xp+=bonus;sv();
+if(s.streak%7==0){s.chest=(s.chest||0)+1;sv();setTimeout(()=>chest(),450)}
 const up=s.streak%10==0&&tier(s.streak)<=5;
 setTimeout(()=>{overlay(s.streak,old,up?"Новый цвет огня!":s.streak==1?"Огонь зажжён":"дней подряд",`Сундук дня: +${bonus} XP`);beep([392,523,659,784,1047,1319],.11);setTimeout(()=>{confetti(140);beep([1047,1319,1568],0)},900)},500)}
 let combo=0;
@@ -768,6 +790,86 @@ if(tab=="s")m.insertAdjacentHTML("afterbegin",'<div class="row" onclick="pgIcs()
 if(tab!="u")return;const s=S(),st=alive(),today=s.last==key();
 const msg=today?"Сегодня огонь горит":st?"Пройди урок, чтобы продлить серию":"Пройди урок и зажги огонь";
 m.querySelector(".tabs").insertAdjacentHTML("beforebegin",`<div class="gm t${tier(st)}"><div class="top">${flame(st,today?"":st?"wait":"off")}<b class="n">${st}</b><div style="flex:1"><b>${msg}</b><small>${st<50?`До нового цвета: ${10-st%10} дн.`:"Максимальный огонь"}</small><small>Рекорд: ${s.best} · Заморозки: ${s.freeze} · ${s.xp} XP</small></div></div>${week()}</div>`)};
+/* награды: кубок за модули, книга за XP */
+const MAT=[["Картон","#d9b98a","#9c7a4d"],["Дерево","#b9783f","#6b3d17"],["Пластик","#6ee7f9","#2563eb"],["Камень","#b8bcc4","#5b616e"],["Железо","#aab4be","#3f4a56"],["Медь","#f0a070","#9a4a22"],["Бронза","#e0a458","#7c4a12"],["Сталь","#dfe9f3","#5f7d99"],["Серебро","#ffffff","#9aa6b8"],["Золото","#ffe566","#c58a00"],["Платина","#f4fbff","#7fa7b8"],["Янтарь","#ffc23d","#d2540a"],["Изумруд","#5cf2a8","#047857"],["Сапфир","#6ea8ff","#1e2fa8"],["Рубин","#ff6b8a","#a3002e"],["Алмаз","#e8feff","#38bdf8"]];
+const CUP='<path d="M28 12h44v24c0 18-10 28-22 28S28 54 28 36Z"/><path d="M28 20H14c0 18 8 24 17 24M72 20h14c0 18-8 24-17 24" fill="none" stroke-width="7"/><path d="M44 62h12v18H44zM30 80h40v12H30z"/>';
+const BOOK='<path d="M18 14q0-8 8-8h54v76H28q-10 0-10 8Z"/><path d="M18 88q0 8 10 8h52V82H28q-10 0-10 6Z" style="opacity:.55"/><path d="M36 24h30v8H36z" fill="#fff" stroke="none" style="opacity:.6"/>';
+function art(i,shape,size,lock){const m=MAT[i],id="m"+i+(shape==CUP?"c":"b")+size;return `<div class="aw ${lock?"lock":""} ${!lock&&i>=9?"gem":""}" style="width:${size}px;height:${size}px"><svg viewBox="0 0 100 100" width="100%" height="100%"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${m[1]}"/><stop offset=".45" stop-color="${m[2]}"/><stop offset=".6" stop-color="${m[1]}"/><stop offset="1" stop-color="${m[2]}"/></linearGradient></defs><g fill="url(#${id})" stroke="url(#${id})" stroke-width="1">${shape}</g></svg></div>`}
+const cups=()=>LT.filter((_,n)=>D[n?"sc"+(n+1):"sc"]>=4.5).length;
+const need=i=>150*i*(i+1)/2;
+const books=()=>{let i=0;while(i<16&&S().xp>=need(i+1))i++;return i};
+function prize(i,shape,title){const d=document.createElement("div");d.className="full prize";d.innerHTML=`<div style="font-size:18px;opacity:.7">Новая награда</div>${art(i,shape,220)}<div style="font-size:30px;font-weight:800">${title}: ${MAT[i][0]}</div><p style="opacity:.7">${i+1} из 16</p><button class="btn" style="max-width:320px">Забрать</button>`;d.querySelector("button").onclick=()=>d.remove();document.body.prepend(d);beep([523,659,784,1047,784,1047,1319],.12);confetti(120)}
+function check(){const a=D.aw||(D.aw={c:0,b:0}),c=cups(),b=books();if(b>a.b){a.b=b;prize(b-1,BOOK,"Книга");sv()}if(c>a.c){a.c=c;prize(c-1,CUP,"Кубок");sv()}}
+window.pgAwards=function(){const c=cups(),b=books(),d=document.createElement("div");d.className="full shelf";
+const grid=(shape,have,label)=>`<div class="sh">${MAT.map((m,i)=>`<div>${art(i,shape,62,i>=have)}<small>${m[0]}<br>${label(i)}</small></div>`).join("")}</div>`;
+d.innerHTML=`<h2>Кубки за модули · ${c}/16</h2>${grid(CUP,c,i=>(i+1)+" мод.")}<h2>Книги за опыт · ${b}/16</h2>${grid(BOOK,b,i=>need(i+1)+" XP")}<button class="btn" style="max-width:320px;flex:none">Закрыть</button>`;d.querySelector("button").onclick=()=>d.remove();document.body.appendChild(d)};
+const T2=tabs;tabs=function(){T2();if(tab!="u")return;const c=cups(),b=books(),h=$("m").querySelector(".gm");
+h.insertAdjacentHTML("afterend",`<div class="row" onclick="pgAwards()">${art(Math.max(0,c-1),CUP,54,!c)}${art(Math.max(0,b-1),BOOK,54,!b)}<div style="flex:1"><b>Мои награды</b><small>${b<16?"До новой книги: "+(need(b+1)-S().xp)+" XP":"Все книги собраны"}</small></div></div>`);check()};
+const E2=end;end=function(){E2();check()};
+/* ===== модуль 8: предлоги времени ===== */
+{
+let r=97;const rnd=()=>{r|=0;r=r+0x6D2B79F5|0;let t=Math.imul(r^r>>>15,1|r);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const P=(s)=>s.split(";").map(x=>x.split("|"));
+const ON=P("on Monday|в понедельник;on Tuesday|во вторник;on Wednesday|в среду;on Thursday|в четверг;on Friday|в пятницу;on Saturday|в субботу;on Sunday|в воскресенье;on Monday morning|в понедельник утром;on Friday evening|в пятницу вечером;on my birthday|в мой день рождения;on the first of May|первого мая;on New Year's Day|первого января");
+const IN=P("in January|в январе;in March|в марте;in May|в мае;in July|в июле;in October|в октябре;in December|в декабре;in winter|зимой;in summer|летом;in spring|весной;in autumn|осенью;in 2020|в 2020 году;in the morning|утром;in the evening|вечером;in the afternoon|днём");
+const AT=P("at five o'clock|в пять часов;at seven o'clock|в семь часов;at nine o'clock|в девять часов;at ten o'clock|в десять часов;at night|ночью;at noon|в полдень;at midnight|в полночь;at the weekend|на выходных;at lunchtime|в обед;at the moment|в данный момент;at half past six|в половине седьмого");
+const gap=(ru,en,i,opts)=>{const T=en.split(" "),c=T[i],T2=T.slice();T2[i]="____";return["Переведи: <b>"+ru+"</b>",en,"gap",{o:mix([c,...mix(opts.filter(x=>x!=c)).slice(0,3)]),i,c,s:T2.join(" ")}]};
+const PR=["in","on","at","after","before"],pg=x=>gap(x[1],x[0],0,PR);
+const S=[["I","Я",0,0],["you","Ты",1,0],["he","Он",2,0],["she","Она",2,1],["we","Мы",3,2],["they","Они",4,2]];
+const V=[["work","worked","работаю работаешь работает работаем работают","работал работала работали","работать"],["sleep","slept","сплю спишь спит спим спят","спал спала спали","спать"],["run","ran","бегаю бегаешь бегает бегаем бегают","бегал бегала бегали","бегать"],["read","read","читаю читаешь читает читаем читают","читал читала читали","читать"],["rest","rested","отдыхаю отдыхаешь отдыхает отдыхаем отдыхают","отдыхал отдыхала отдыхали","отдыхать"],["swim","swam","плаваю плаваешь плавает плаваем плавают","плавал плавала плавали","плавать"],["cook","cooked","готовлю готовишь готовит готовим готовят","готовил готовила готовили","готовить"],["study","studied","учусь учишься учится учимся учатся","учился училась учились","учиться"]];
+const BU=["буду","будешь","будет","будем","будут"],third={study:"studies"};
+const H=[P("on Mondays|по понедельникам;on Sundays|по воскресеньям;in summer|летом;in winter|зимой;in the morning|по утрам;in the evening|по вечерам;at night|по ночам;at the weekend|по выходным"),P("on Monday|в понедельник;on Friday|в пятницу;in May|в мае;in 2020|в 2020 году;at noon|в полдень;at five o'clock|в пять часов;in July|в июле;on Saturday|в субботу"),P("on Tuesday|во вторник;on Sunday|в воскресенье;in June|в июне;in 2030|в 2030 году;at seven o'clock|в семь часов;at midnight|в полночь;in autumn|осенью;on my birthday|в мой день рождения")];
+const used=new Set();
+function sent(t,f){for(let g=0;g<500;g++){const s=S[Math.floor(rnd()*6)],v=V[Math.floor(rnd()*8)],w=H[t][Math.floor(rnd()*8)],he=s[2]==2;let en,ru;
+const pres=he?(third[v[0]]||v[0]+"s"):v[0];
+if(t==0){en=f==0?`${s[0]} ${pres}`:f==1?`${s[0]} ${he?"does":"do"} not ${v[0]}`:`${he?"does":"do"} ${s[0]} ${v[0]}`;ru=v[2].split(" ")[s[2]]}
+else if(t==1){en=f==0?`${s[0]} ${v[1]}`:f==1?`${s[0]} did not ${v[0]}`:`did ${s[0]} ${v[0]}`;ru=v[3].split(" ")[s[3]]}
+else{en=f==0?`${s[0]} will ${v[0]}`:f==1?`${s[0]} will not ${v[0]}`:`will ${s[0]} ${v[0]}`;ru=BU[s[2]]+" "+v[4]}
+en+=" "+w[0];if(used.has(en))continue;used.add(en);return[`${s[1]} ${f==1?"не ":""}${ru} ${w[1]}${f==2?"?":"."}`,en]}}
+const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i));
+const AB=P("after lunch|после обеда;before lunch|до обеда;after work|после работы;before work|до работы;after school|после школы;before breakfast|до завтрака;after dinner|после ужина;before dinner|до ужина");
+const FT=[gap("с понедельника до пятницы","from Monday to Friday",0,["from","in","on","at"]),gap("с мая по июль","from May to July",2,["to","at","on","in"])];
+const pick=x=>{const w=x[0].split(" "),rest=w.slice(1).join(" ");return["Выбери: <b>"+x[1]+"</b>",x[0],"pick",{o:mix(["in","on","at"].map(p=>p+" "+rest))}]};
+const se=[].concat(mix(ON).slice(0,10).map(pg),mix(IN).slice(0,10).map(pg),mix(AT).slice(0,10).map(pg),mix(ON.slice(0,10).concat(IN,AT)).slice(0,10).map(pg),mix(ON).slice(0,4).concat(mix(IN).slice(0,3),mix(AT).slice(0,3)).map(pick),
+many(10,i=>sent(0,0)),many(10,i=>sent(1,0)),many(10,i=>sent(2,0)),many(10,i=>sent(i%3,1+(i>4))),AB.map(pg).concat(FT));
+const tb=(h,rows)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${rows.map(x=>`<tr>${x.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
+LS[7]={t:LT[7],se,ex:se.slice(),w:[["понедельник","Monday"],["вторник","Tuesday"],["среда","Wednesday"],["четверг","Thursday"],["пятница","Friday"],["суббота","Saturday"],["воскресенье","Sunday"],["зима","winter"],["весна","spring"],["лето","summer"],["осень","autumn"],["утро","morning"],["вечер","evening"],["ночь","night"],["полдень","noon"],["полночь","midnight"],["выходные","weekend"],["после","after"],["до, перед","before"]],i:[["спал","slept"],["бегал","ran"],["плавал","swam"]],
+help:`<h3>Модуль 8. Предлоги времени</h3>`+tb(["Предлог","Когда","Пример"],[["at","часы, ночь, полдень","at five o'clock, at night"],["on","дни и даты","on Monday, on the first of May"],["in","месяцы, годы, сезоны, часть дня","in May, in 2020, in the morning"],["before / after","до / после","before work, after lunch"],["from … to","с … до","from Monday to Friday"]])+`<p>С <b>today, tomorrow, yesterday, next, last, every</b> предлог не нужен: <b>next week</b>, <b>every day</b>.</p>`};
+const uniqT=(T)=>T.map((_,i)=>"u"+i);
+const ty8=typ;typ=T=>CL==7?uniqT(T):ty8(T);
+const GR=[["I","you","he","she","we","they"],["in","on","at","after","before"],["do","does","did","will"],["not"],V.map(v=>v[0]),V.map(v=>v[0]=="study"?"studies":v[0]+"s"),V.map(v=>v[1]),["Monday","Tuesday","Friday","Saturday","Sunday","May","June","July","summer","winter","autumn","2020","2030"],["Mondays","Sundays"],["the","my"],["morning","evening","night","noon","midnight","weekend","birthday"],["five","seven"],["o'clock"]];
+const b8=blk;blk=(ty,c)=>{if(CL!=7||!c)return b8(ty,c);const L=GR.find(g=>g.includes(c))||[];const pool=L.length>1?L:["not","will","the","at"];return sh([c,...sh([...new Set(pool)].filter(x=>x!=c)).slice(0,3)])};
+const t8=toks;toks=s=>CL==7?s.split(" "):t8(s);
+const h8=hint;hint=()=>CL==7?info(LS[7].help):h8();
+}
+/* ===== работа над ошибками (урок 11) ===== */
+const errs=n=>(D.err||(D.err={}))[n]||(D.err[n]=[]);
+const F8=fin;fin=function(a,o){const q=G.q[G.i],mode=G.mode;F8(a,o);if(mode!="m"&&mode!="ex")return;const l=errs(CL),i=l.indexOf(q[1]);if(!o&&i<0)l.push(q[1]);if(o&&G.rev&&i>=0)l.splice(i,1);sv()};
+const bank=n=>{const m=new Map();(LS[n].ex||[]).concat(LS[n].se).forEach(q=>m.set(q[1],q));return m};
+window.startR=function(){const b=bank(CL),q=errs(CL).map(e=>b.get(e)).filter(Boolean).slice(0,20);if(!q.length)return;combo=0;G={q:sh(q),mode:"m",k:10,rev:1,i:0,ok:0,res:[]};nx()};
+const L8=lesson;lesson=function(n){L8(n);const c=errs(CL).length,g=$("m").querySelector(".ml");g.insertAdjacentHTML("beforeend",`<button class="bonus" ${c?"":"disabled"} onclick="startR()">⭐ Урок 11 · Работа над ошибками<small>${c?`Ошибок: ${c} · тройной XP`:"Ошибок пока нет"}</small></button>`)};
+const E8=end;end=function(){if(!G.rev)return E8();const bonus=G.ok*20;S().xp+=bonus;sv();const left=errs(CL).length;
+const m=$("m");m.onclick=null;m.style.display="";$("bt").innerHTML="";hd("Урок 11","","lesson()");
+m.innerHTML=`<div class="big" style="font-size:52px;padding:30px 10px">⭐<br>+${bonus} XP</div><p style="text-align:center">Исправлено ${G.ok} из ${G.q.length}. Осталось ошибок: ${left}.</p>${left?'<button class="btn" onclick="startR()">Дальше исправлять</button>':""}<button class="btn" style="background:var(--soft);color:var(--fg);box-shadow:none" onclick="lesson()">К модулю</button>`;confetti(140);beep([523,659,784,1047,1319],.1);day();check()};
+/* ===== сундук недели ===== */
+const CHEST=`<svg viewBox="0 0 200 180" width="260" style="overflow:visible"><defs><linearGradient id="cw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a4561f"/><stop offset="1" stop-color="#4a2108"/></linearGradient><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3a6"/><stop offset=".5" stop-color="#f5b301"/><stop offset="1" stop-color="#9a6200"/></linearGradient><radialGradient id="cl"><stop offset="0" stop-color="#fffbe0"/><stop offset="1" stop-color="#ffd000" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="100" cy="172" rx="85" ry="8" fill="#0006"/><ellipse class="light" cx="100" cy="82" rx="95" ry="55" fill="url(#cl)"/>
+<rect x="22" y="82" width="156" height="86" rx="10" fill="url(#cw)" stroke="url(#cg)" stroke-width="6"/><path d="M58 85v80M142 85v80" stroke="url(#cg)" stroke-width="10"/>
+<g class="lid"><path d="M22 86V62q0-38 40-38h76q40 0 40 38v24Z" fill="url(#cw)" stroke="url(#cg)" stroke-width="6"/><path d="M58 27v57M142 27v57" stroke="url(#cg)" stroke-width="10"/></g>
+<g class="lock2"><rect x="84" y="72" width="32" height="34" rx="6" fill="url(#cg)"/><circle cx="100" cy="86" r="5" fill="#4a2108"/><path d="M98 88h4v10h-4z" fill="#4a2108"/></g></svg>`;
+function chest(demo){const d=document.createElement("div");d.className="full chest";d.innerHTML=`<div class="rays"></div><h2>Сундук недели</h2><div class="box">${CHEST}</div><p class="tip">Нажми, чтобы открыть</p>`;let opened=0;
+d.querySelector(".box").onclick=()=>{if(opened++)return;d.classList.add("shaking");d.querySelector(".tip").textContent="";beep([110,130,150,175,200,235,270,310],.1,"sawtooth",.12);
+setTimeout(()=>{const xp=200+50*Math.floor(Math.random()*7);if(!demo){const s=S();s.xp+=xp;s.chest=Math.max(0,(s.chest||0)-1);s.freeze=Math.min(2,s.freeze+1);sv()}
+d.classList.remove("shaking");d.classList.add("open");beep([523,659,784,1047,1319,1568,2093],.09);confetti(160);
+for(let i=0;i<28;i++){const c=document.createElement("i");c.className="coin";c.style.cssText=`--x:${Math.random()*320-160}px;--y:${-80-Math.random()*220}px;animation-delay:${Math.random()*.35}s`;d.querySelector(".box").appendChild(c)}
+d.insertAdjacentHTML("beforeend",`<div class="gain">+${xp} XP<small>и заморозка серии</small></div><button class="btn" style="max-width:320px">Забрать</button>`);d.querySelector(".btn").onclick=()=>{d.remove();tabs()}},1100)};
+document.body.prepend(d)}
+window.pgChest=chest;
+
+const T3=tabs;tabs=function(){T3();const m=$("m");if(tab=="s")m.insertAdjacentHTML("afterbegin",'<div class="row" onclick="pgChest(1)"><div>🎁 Посмотреть сундук недели<small>демо, XP не начисляется</small></div></div>');
+if(tab!="u")return;const s=S(),have=s.chest||0,left=7-alive()%7,e=m.querySelector(".gm");
+e.insertAdjacentHTML("afterend",`<div class="row" onclick="${have?"pgChest()":""}"><div style="font-size:34px" class="${have?"wig":""}">🎁</div><div style="flex:1"><b>${have?"Открыть сундук!":"Сундук недели"}</b><small>${have?"Тебя ждёт награда":"Через "+left+" дн. серии"}</small></div></div>`)};
 tabs();
 })();
 </script>
