@@ -81,7 +81,7 @@ function tabs(){$("bt").innerHTML="";hd("Английский с нуля");
 $("m").innerHTML=`<div class="tabs">${[["u","Уроки"],["e","Экзамен"],["s","Настройки"]].map(t=>`<button class="${tab==t[0]?"on":""}" onclick="tab='${t[0]}';tabs()">${t[1]}</button>`).join("")}</div>`+
 (tab=="u"?LT.map((t,n)=>`<div class="row ${zlock(n)?"lk":""}" ${zlock(n)?"":'onclick="lesson('+n+')"'}><div class="dot ${D.sc>=4.5?"d":D.sc?"s":""}">${n?"":D.sc.toFixed(1)}</div><div>Урок ${n+1}<small>${t}${n?" · скоро":""}</small></div></div>`).join(""):
 tab=="e"?examRows():
-`<div class="row" onclick="if(confirm('Сбросить прогресс?')){D={sc:0,w:0,i:0,ex:0};sv();tabs()}"><div>Сбросить прогресс</div></div><div class="row" onclick="pgCode()"><div>💾 Получить код прогресса</div></div><div class="row" onclick="pgLoad()"><div>📥 Вставить код прогресса</div></div><div class="row" onclick="pgFile()"><div>⬇️ Скачать файл прогресса</div></div><div class="row" onclick="pgUp()"><div>⬆️ Загрузить файл прогресса</div></div><div class="row"><div>Сохрани код — он восстановит прогресс на любом устройстве · версия 17 (модули 1–8)</div></div>`)}
+`<div class="row" onclick="if(confirm('Сбросить прогресс?')){D={sc:0,w:0,i:0,ex:0};sv();tabs()}"><div>Сбросить прогресс</div></div><div class="row" onclick="pgCode()"><div>💾 Получить код прогресса</div></div><div class="row" onclick="pgLoad()"><div>📥 Вставить код прогресса</div></div><div class="row" onclick="pgFile()"><div>⬇️ Скачать файл прогресса</div></div><div class="row" onclick="pgUp()"><div>⬆️ Загрузить файл прогресса</div></div><div class="row"><div>Сохрани код — он восстановит прогресс на любом устройстве · версия 18 (модули 1–9)</div></div>`)}
 function lesson(){$("bt").innerHTML="";hd("УРОК 1","","tabs()");
 $("m").innerHTML=`<div class="big" style="font-size:26px">Базовая форма глагола</div>
 <div class="row" onclick="play(sh(SE),'l')"><div class="dot ${D.sc>=4.5?"d":"s"}">${D.sc.toFixed(1)}</div><div>Начать урок</div></div>
@@ -133,7 +133,7 @@ function pk(k){const w=G.tiles[k];if(w==G.t[G.p]){G.p++;if(G.p>=G.t.length)retur
 function undo(){if(G.p>0){G.p--;tl();draw()}}
 function mic(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return alert("Голосовой ввод не поддерживается в этом браузере. Открой сайт в Safari или Chrome.");const r=new R();r.lang="en-US";r.onresult=e=>{const t=e.results[0][0].transcript;fin(t,norm(t)==norm(G.q[G.i][1]))};r.onerror=()=>alert("Не удалось распознать. Разреши микрофон и попробуй ещё раз.");r.start()}
 function fin(ans,ok){G.res.push(!!ok);if(ok)G.ok++;const c=G.q[G.i][1],m=$("m");hdr();m.style.display="flex";m.style.flexDirection="column";
-m.innerHTML=`<div class="q" style="color:var(--mut)">${G.q[G.i][0]}</div>${ok?"":`<div class="ans" style="background:#d93f3f22;color:var(--bad)">${ans}</div>`}<div class="ans" style="background:#1f9d5522;color:var(--ok)">${ok?ans:c}</div><div style="flex:1;display:grid;place-items:center;text-align:center"><div><button onclick="event.stopPropagation();say('${c}')" style="width:90px;height:90px;border-radius:50%;border:0;background:var(--ok);color:#fff;font-size:40px">${I("spk")}</button>${ok?`<div style="font-size:34px;color:var(--ok);margin-top:30px">${CH[G.i%4]}</div>`:""}</div></div><p style="text-align:center;color:var(--mut);font-size:15px">Нажми на экран или «Далее»</p>`+bar();
+m.innerHTML=`<div class="q" style="color:var(--mut)">${G.q[G.i][0]}</div>${ok?"":`<div class="ans" style="background:#d93f3f22;color:var(--bad)">${ans}</div>`}<div class="ans" style="background:#1f9d5522;color:var(--ok)">${ok?ans:c}</div><div style="flex:1;display:grid;place-items:center;text-align:center"><div><button onclick="event.stopPropagation();say(G.q[G.i][1])" style="width:90px;height:90px;border-radius:50%;border:0;background:var(--ok);color:#fff;font-size:40px">${I("spk")}</button>${ok?`<div style="font-size:34px;color:var(--ok);margin-top:30px">${CH[G.i%4]}</div>`:""}</div></div><p style="text-align:center;color:var(--mut);font-size:15px">Нажми на экран или «Далее»</p>`+bar();
 m.onclick=adv;bb(1);say(c)}
 function adv(){if(!$("bt").innerHTML.includes("adv()"))return;$("m").onclick=null;G.i++;nx()}
 const NEGS={"do not":"don't","does not":"doesn't","did not":"didn't","will not":"won't"},AUX=["do","does","did","will"],ANEG=Object.keys(NEGS),PR=["I","you","he","she","it","we","they"];
@@ -193,7 +193,7 @@ const home=tab=="u"?`<div style="height:env(safe-area-inset-top,0px)"></div><img
 m.innerHTML=home+`<div class="tabs">${[["u","Уроки"],["e","Экзамен"],["s","Настройки"]].map(t=>`<button class="${tab==t[0]?"on":""}" onclick="tab='${t[0]}';tabs()">${t[1]}</button>`).join("")}</div>`+
 (tab=="u"?LT.map((t,n)=>`<div class="row ${zlock(n)?"lk":""}" ${zlock(n)?"":'onclick="lesson('+n+')"'}><div class="num">${n+1}</div><div style="flex:1"><b>${t}</b><small>Модуль ${n+1} • ${!LS[n]?"скоро":zlock(n)?"сначала пройди модуль "+n+" на 4.5":"10 уроков"}</small></div><span>${zlock(n)?I("lock"):I("arrow")}</span></div>`).join(""):
 tab=="e"?examRows():
-`<div class="row" onclick="if(confirm('Сбросить прогресс?')){D={sc:0,w:0,i:0,ex:0};sv();tabs()}"><div>Сбросить прогресс</div></div><div class="row" onclick="pgCode()"><div>💾 Получить код прогресса</div></div><div class="row" onclick="pgLoad()"><div>📥 Вставить код прогресса</div></div><div class="row" onclick="pgFile()"><div>⬇️ Скачать файл прогресса</div></div><div class="row" onclick="pgUp()"><div>⬆️ Загрузить файл прогресса</div></div><div class="row"><div>Сохрани код — он восстановит прогресс на любом устройстве · версия 17 (модули 1–8)</div></div>`)}
+`<div class="row" onclick="if(confirm('Сбросить прогресс?')){D={sc:0,w:0,i:0,ex:0};sv();tabs()}"><div>Сбросить прогресс</div></div><div class="row" onclick="pgCode()"><div>💾 Получить код прогресса</div></div><div class="row" onclick="pgLoad()"><div>📥 Вставить код прогресса</div></div><div class="row" onclick="pgFile()"><div>⬇️ Скачать файл прогресса</div></div><div class="row" onclick="pgUp()"><div>⬆️ Загрузить файл прогресса</div></div><div class="row"><div>Сохрани код — он восстановит прогресс на любом устройстве · версия 18 (модули 1–9)</div></div>`)}
 function lesson(){$("bt").innerHTML="";hd("Урок "+(CL+1),"","tabs()");const p=D.pr,sc=p?(p.res.length?5*p.ok/p.res.length:0):D.sc;
 $("m").innerHTML=`<div class="big" style="font-size:26px;padding:24px 10px">Базовая форма глагола</div>
 <div class="row" onclick="startL()"><div class="dot ${sc>=4.5?"d":"s"}">${sc.toFixed(1)}</div><div>${p?"Продолжить урок":"Начать урок"}<small>${p?p.res.length+" из "+p.ix.length:""}</small></div></div>
@@ -699,7 +699,7 @@ tabs();
 .prize .aw{animation:ign 1s cubic-bezier(.2,1.6,.4,1) both;margin:20px}
 .full.shelf{justify-content:flex-start;overflow:auto;padding-top:calc(env(safe-area-inset-top,0px) + 16px)}.sh{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;width:100%;margin-bottom:12px}.sh small{display:block;font-size:11px;opacity:.75}
 .ml button.bonus{grid-column:1/-1;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff}.ml button.bonus small{color:#fff}
-.full.chest{overflow:hidden}.chest h2,.chest .box,.chest .gain,.chest .btn,.chest .tip{position:relative}.box{cursor:pointer;margin:30px 0;animation:fl 1.6s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-8px) scale(1.03)}}
+.spk{width:auto;display:inline-block;margin:0;padding:2px 8px;background:var(--soft)}.cd{display:flex;align-items:center;gap:8px;margin-top:10px;padding:10px;border-radius:12px;background:#0004}.cd b{font-size:24px;font-variant-numeric:tabular-nums}.cd span{font-size:13px;opacity:.85}.face{position:absolute;inset:0}.tear{animation:tr 1.5s ease-in infinite}@keyframes tr{70%{opacity:1}to{transform:translateY(16px);opacity:0}}\n.full.chest{overflow:hidden}.chest h2,.chest .box,.chest .gain,.chest .btn,.chest .tip{position:relative}.box{cursor:pointer;margin:30px 0;animation:fl 1.6s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-8px) scale(1.03)}}
 .shaking .box{animation:qk .12s linear infinite}@keyframes qk{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}.open .box{animation:none}
 .lid,.lock2{transition:transform .7s cubic-bezier(.2,1.6,.4,1),opacity .4s;transform-origin:100px 30px}.open .lid{transform:translateY(-34px) scaleY(.55)}.open .lock2{transform:translateY(70px) rotate(40deg);opacity:0}.light{opacity:0;transition:opacity .4s}.open .light{opacity:1}
 .rays{position:absolute;width:900px;height:900px;border-radius:50%;background:repeating-conic-gradient(#ffd0002e 0 10deg,transparent 10deg 24deg);-webkit-mask:radial-gradient(#000,transparent 65%);opacity:0;transition:opacity .6s;animation:rot 14s linear infinite}.open .rays{opacity:1}@keyframes rot{to{transform:rotate(360deg)}}
@@ -719,7 +719,7 @@ const tier=n=>Math.min(5,Math.floor(n/10));
 const FR=Array.from({length:16},(_,i)=>{const a=i/16*2*Math.PI,x=Math.sin(a)*7,y=Math.cos(a*2)*5,w=Math.sin(a*3)*3;
 const p=(s,c)=>`<path transform="translate(${50*(1-s)} ${115*(1-s)}) scale(${s})" style="fill:var(${c})" d="M${50+x} ${6+y}C${58+x} ${30+w} ${88-w} 46 ${86+w} 76C85 102 70 115 50 115C30 115 15 102 ${14-w} 76C${12+w} 56 ${24-x/2} ${46+y} ${30-x/2} ${32-y}C34 46 40 50 ${42+w} 50C38 34 ${44+x} 18 ${50+x} ${6+y}Z"/>`;
 return p(1,"--f1")+p(.72,"--f2")+p(.45,"--f3")});
-let f=0;setInterval(()=>{f=(f+1)%16;document.querySelectorAll(".fw:not(.off) svg").forEach(e=>e.innerHTML=FR[f])},70);
+let f=0;setInterval(()=>{f=(f+1)%16;document.querySelectorAll(".fw:not(.off) svg:not(.face)").forEach(e=>e.innerHTML=FR[f])},70);
 function flame(n,state){const t=tier(n);let x="";if(state!="off"){for(let i=0;i<2+t*3;i++)x+=`<i class="sp" style="left:${20+Math.random()*60}%;--x:${Math.random()*60-30}px;animation-delay:${Math.random()*1.4}s"></i>`;if(t>=2)x+='<i class="ring2"></i>';if(t>=4)x+='<i class="ring2" style="animation-delay:.9s"></i>'}
 return `<div class="fw t${t} ${state}">${x}<svg viewBox="0 0 100 118">${FR[0]}</svg></div>`}
 /* звук: playback, чтобы играл и в беззвучном режиме iPhone */
@@ -772,12 +772,12 @@ m.innerHTML=`<div class="big" style="font-size:56px;padding:30px 10px">${"⭐".r
 ${ps&&k<NL-1?`<button class="btn" onclick="startM(${k+1})">Следующий урок</button>`:""}${ps?"":`<button class="btn" onclick="startM(${k})">Ещё раз</button>`}<button class="btn" style="background:var(--soft);color:var(--fg);box-shadow:none" onclick="lesson()">К модулю</button>`;
 if(ps){confetti();beep([523,659,784,1047])}else beep([440,370],.15);day()};
 /* диалог текстом */
-dAdd=function(side,t,ru){const c=$("chat");if(!c)return;c.innerHTML+=`<div class="tx" style="text-align:${side=="out"?"right":"left"};padding:6px 16px;font-size:19px">${t}<br><small style="opacity:.6">${ru}</small></div>`;c.scrollTop=c.scrollHeight};
+dAdd=function(side,t,ru){const c=$("chat");if(!c)return;c.innerHTML+=`<div class="tx" style="text-align:${side=="out"?"right":"left"};padding:6px 16px;font-size:19px">${t}<br><small style="opacity:.6">${ru}</small> <button class="spk" onclick="sayV(this.dataset.t)" data-t="${t.replace(/"/g,"&quot;")}">🔊</button></div>`;c.scrollTop=c.scrollHeight};
 dPanel=function(msg){const L=LS[CL].dlg,d=L[Y.i],o=sh([d[2],...sh([...new Set(L.map(x=>x[2]).filter(x=>x&&x!=d[2]))]).slice(0,2)]);$("dp").innerHTML=`<div style="color:var(--mut);font-size:14px">${msg||"Выбери ответ: "+d[3]}</div>`+o.map(t=>`<button style="margin-top:8px;width:100%;background:var(--soft);color:var(--fg)">${t}</button>`).join("");
 $("dp").querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{if(o[i]==d[2]){hit(true);dDone(!Y.tries)}else{Y.tries++;hit(false);dPanel("Не то. "+d[3])}})};
 const OD=openDlg;openDlg=function(){OD()};
 const DT=dTurn;dTurn=function(){DT();if(!LS[CL].dlg[Y.i][2]&&5*Y.ok/(LS[CL].dlg.length-1)>=4.5){confetti();day()}};
-say=sayV=function(){};
+
 /* напоминание */
 window.pgIcs=function(){const t=prompt("Во сколько напоминать? (ЧЧ:ММ)","20:00");if(t===null)return;const m=/^([01]?\d|2[0-3]):([0-5]\d)$/.exec(t.trim());if(!m)return alert("Формат: 20:00");
 const st=key().replace(/-/g,"")+"T"+m[1].padStart(2,"0")+m[2]+"00";
@@ -811,7 +811,7 @@ const E2=end;end=function(){E2();check()};
 let r=97;const rnd=()=>{r|=0;r=r+0x6D2B79F5|0;let t=Math.imul(r^r>>>15,1|r);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const P=(s)=>s.split(";").map(x=>x.split("|"));
-const ON=P("on Monday|в понедельник;on Tuesday|во вторник;on Wednesday|в среду;on Thursday|в четверг;on Friday|в пятницу;on Saturday|в субботу;on Sunday|в воскресенье;on Monday morning|в понедельник утром;on Friday evening|в пятницу вечером;on my birthday|в мой день рождения;on the first of May|первого мая;on New Year's Day|первого января");
+const ON=P("on Monday|в понедельник;on Tuesday|во вторник;on Wednesday|в среду;on Thursday|в четверг;on Friday|в пятницу;on Saturday|в субботу;on Sunday|в воскресенье;on Monday morning|в понедельник утром;on Friday evening|в пятницу вечером;on my birthday|в мой день рождения;on the first of May|первого мая;on New Year’s Day|первого января");
 const IN=P("in January|в январе;in March|в марте;in May|в мае;in July|в июле;in October|в октябре;in December|в декабре;in winter|зимой;in summer|летом;in spring|весной;in autumn|осенью;in 2020|в 2020 году;in the morning|утром;in the evening|вечером;in the afternoon|днём");
 const AT=P("at five o'clock|в пять часов;at seven o'clock|в семь часов;at nine o'clock|в девять часов;at ten o'clock|в десять часов;at night|ночью;at noon|в полдень;at midnight|в полночь;at the weekend|на выходных;at lunchtime|в обед;at the moment|в данный момент;at half past six|в половине седьмого");
 const gap=(ru,en,i,opts)=>{const T=en.split(" "),c=T[i],T2=T.slice();T2[i]="____";return["Переведи: <b>"+ru+"</b>",en,"gap",{o:mix([c,...mix(opts.filter(x=>x!=c)).slice(0,3)]),i,c,s:T2.join(" ")}]};
@@ -866,6 +866,48 @@ for(let i=0;i<28;i++){const c=document.createElement("i");c.className="coin";c.s
 d.insertAdjacentHTML("beforeend",`<div class="gain">+${xp} XP<small>и заморозка серии</small></div><button class="btn" style="max-width:320px">Забрать</button>`);d.querySelector(".btn").onclick=()=>{d.remove();tabs()}},1100)};
 document.body.prepend(d)}
 window.pgChest=chest;
+/* ===== модуль 9: there is / there are ===== */
+{
+let r=131;const rnd=()=>{r|=0;r=r+0x6D2B79F5|0;let t=Math.imul(r^r>>>15,1|r);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rows=s=>s.split(";").map(x=>x.split("|"));
+/* en, мн. en, ru, ru род. ед., ru мн., ru род. мн., род */
+const N=rows("book|books|книга|книги|книги|книг|1;pen|pens|ручка|ручки|ручки|ручек|1;cup|cups|чашка|чашки|чашки|чашек|1;phone|phones|телефон|телефона|телефоны|телефонов|0;key|keys|ключ|ключа|ключи|ключей|0;apple|apples|яблоко|яблока|яблоки|яблок|2;ball|balls|мяч|мяча|мячи|мячей|0;letter|letters|письмо|письма|письма|писем|2;cat|cats|кот|кота|коты|котов|0;lamp|lamps|лампа|лампы|лампы|ламп|1");
+const PL=rows("on the table|на столе;in the box|в коробке;under the bed|под кроватью;near the window|у окна;on the chair|на стуле;in the kitchen|на кухне;in the room|в комнате;near the door|у двери");
+const art=w=>/^[aeiou]/.test(w)?"an":"a",cap=x=>x[0].toUpperCase()+x.slice(1);
+const used=new Set();
+/* t: 0 сейчас, 1 было, 2 будет; f: 0 утв., 1 отриц., 2 вопрос */
+function sent(t,f,pl){for(let g=0;g<600;g++){const n=N[Math.floor(rnd()*N.length)],p=PL[Math.floor(rnd()*PL.length)],gd=+n[6];
+const be=t==0?(pl?"are":"is"):t==1?(pl?"were":"was"):"will be",det=pl?(f==0?"some":"any"):art(n[0]),noun=pl?n[1]:n[0];let en,ru;
+if(f==2)en=t==2?`will there be ${det} ${noun} ${p[0]}`:`${be} there ${det} ${noun} ${p[0]}`;
+else en=`there ${f==1?(t==2?"will not be":be+" not"):be} ${det} ${noun} ${p[0]}`;
+const nom=pl?n[4]:n[2],gen=pl?n[5]:n[3],bv=t==0?"":t==1?(pl?"были":["был","была","было"][gd]):(pl?"будут":"будет");
+if(f==1)ru=`${cap(p[1])} ${t==0?"нет":t==1?"не было":"не будет"} ${gen}.`;
+else ru=`${cap(p[1])} ${bv?bv+" ":""}${nom}${f==2?"?":"."}`;
+if(f!=1&&t==0)ru=`${cap(p[1])} есть ${nom}${f==2?"?":"."}`;
+if(used.has(en))continue;used.add(en);return[ru,en]}}
+const gap=(q,i,opts)=>{const T=q[1].split(" "),c=T[i],T2=T.slice();T2[i]="____";return["Переведи: <b>"+q[0]+"</b>",q[1],"gap",{o:mix([c,...mix(opts.filter(x=>x!=c)).slice(0,3)]),i,c,s:T2.join(" ")}]};
+const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i));
+const B=["is","are","was","were"];
+const pick=i=>{const q=sent(i%3,0,i%2),bad=[0,1,2].filter(t=>t!=i%3).map(t=>q[1].replace(/^there (will be|\w+)/,"there "+(t==0?(i%2?"are":"is"):t==1?(i%2?"were":"was"):"will be")));return["Выбери: <b>"+q[0]+"</b>",q[1],"pick",{o:mix([q[1],...bad])}]};
+const se=[].concat(many(10,i=>gap(sent(0,0,i%2),1,B)),many(10,i=>gap(sent(1,0,i%2),1,B)),
+many(10,i=>gap(sent(2,0,i%2),1,["will","is","are","was"])),
+many(10,i=>{const q=sent(0,i%2?2:0,i%3==0);return gap(q,2,["a","an","some","any"])}),many(10,pick),
+many(10,i=>sent(0,0,i%2)),many(10,i=>sent(1,0,i%2)),many(10,i=>sent(2,0,i%2)),many(10,i=>sent(i%3,1,i%2)),many(10,i=>sent(i%3,2,i%2)));
+const tb=(h,x)=>`<table><tr>${h.map(v=>`<th>${v}</th>`).join("")}</tr>${x.map(l=>`<tr>${l.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
+LS[8]={t:LT[8],se,ex:se.slice(),w:[["стол","table"],["стул","chair"],["кровать","bed"],["окно","window"],["дверь","door"],["коробка","box"],["комната","room"],["кухня","kitchen"],["книга","book"],["ручка","pen"],["чашка","cup"],["ключ","key"],["мяч","ball"],["письмо","letter"],["лампа","lamp"],["под","under"],["около","near"]],i:[["был","was"],["были","were"]],
+help:`<h3>Модуль 9. There is / There are</h3><p>Так говорят, что где-то что-то есть. Перевод начинают с места: <b>There is a book on the table</b> — На столе есть книга.</p>`+tb(["","Один","Много"],[["сейчас","there is","there are"],["было","there was","there were"],["будет","there will be","there will be"],["отрицание","there is not a …","there are not any …"],["вопрос","is there a …?","are there any …?"]])};
+const GR=[["is","are","was","were"],["a","an","some","any"],["in","on","under","near"],N.map(n=>n[0]),N.map(n=>n[1]),["table","box","bed","window","chair","kitchen","room","door"],["will","did","does","do"],["there","they","here","then"]];
+const ty9=typ;typ=T=>CL==8?T.map((_,i)=>"u"+i):ty9(T);
+const b9=blk;blk=(ty,c)=>{if(CL!=8||!c)return b9(ty,c);const L=GR.find(g=>g.includes(c))||["not","be","the","no"];return sh([c,...sh(L.filter(x=>x!=c)).slice(0,3)])};
+const t9=toks;toks=s=>CL==8?s.split(" "):t9(s);
+const h9=hint;hint=()=>CL==8?info(LS[8].help):h9();
+}
+/* ===== обратный отсчёт и грустный огонь ===== */
+const left=()=>{const n=new Date(),e=new Date(n);e.setHours(24,0,0,0);const s=Math.floor((e-n)/1000),p=x=>String(x).padStart(2,"0");return Math.floor(s/3600)+":"+p(Math.floor(s/60)%60)+":"+p(s%60)};
+let shown=key();setInterval(()=>{const e=document.getElementById("cd");if(e)e.textContent=left();if(key()!=shown){shown=key();if(e)tabs()}},1000);
+const FACE='<svg class="face" viewBox="0 0 100 118"><circle cx="37" cy="80" r="9" fill="#fff"/><circle cx="63" cy="80" r="9" fill="#fff"/><circle cx="38" cy="83" r="5" fill="#222"/><circle cx="62" cy="83" r="5" fill="#222"/><path d="M27 70l17-7M73 70l-17-7M41 101q9-8 18 0" fill="none" stroke="#3a1500" stroke-width="3" stroke-linecap="round"/><path class="tear" d="M30 90q-6 9 0 11t0-11" fill="#7dd3fc"/></svg>';
+const T9=tabs;tabs=function(){T9();if(tab!="u"||!alive()||S().last==key())return;const c=$("m").querySelector(".gm");c.querySelector(".fw").insertAdjacentHTML("beforeend",FACE);c.querySelector(".top").insertAdjacentHTML("afterend",`<div class="cd">⏳ <b id="cd">${left()}</b><span>Спаси серию: пройди 1 урок</span></div>`)};
 
 const T3=tabs;tabs=function(){T3();const m=$("m");if(tab=="s")m.insertAdjacentHTML("afterbegin",'<div class="row" onclick="pgChest(1)"><div>🎁 Посмотреть сундук недели<small>демо, XP не начисляется</small></div></div>');
 if(tab!="u")return;const s=S(),have=s.chest||0,left=7-alive()%7,e=m.querySelector(".gm");
